@@ -131,6 +131,10 @@ const MAP = [
   [/transporte|carro|trem|barco|avi[ãa]o/i, ["transportation","vehicles"]],
   [/armazenamento|ba[úu]|mochila|invent[áa]rio/i, ["storage","backpack"]],
   [/minera|mina|caverna/i, ["mining","caves"]],
+  [/temperatura|calor|frio|sede|hidrata/i, ["temperature","thirst","realistic survival"]],
+  [/vida real|realista|realismo/i, ["realistic","realism"]],
+  [/progress[ãa]o|evolu|avan[çc]ar devagar/i, ["progression","hardcore"]],
+  [/rlcraft/i, ["rlcraft","rlfabric","realistic survival hardcore"]],
 ];
 
 // Termos em inglês e espanhol também funcionam no prompt
@@ -197,8 +201,20 @@ $("go").onclick=async()=>{
     const facets=[];
     if($("version").value) facets.push([`versions:${$("version").value}`]);
     if($("loader").value) facets.push([`categories:${$("loader").value}`]);
-    const query=wantTerms.slice(0,4).join(" ")||want;
-    let packs=await search(query,"modpack",facets,12);
+    const queries=[...new Set([wantTerms.slice(0,4).join(" "), wantTerms.join(" "), wantTerms.slice(-3).join(" ")].filter(Boolean))];
+    let packs=[];
+    const seen=new Set();
+    for(const q of queries.length?queries:[want]){
+      for(const h of await search(q,"modpack",facets,12)){
+        if(!seen.has(h.project_id)){seen.add(h.project_id);packs.push(h);}
+      }
+    }
+    // Rank: combina com os termos pedidos + popularidade (downloads)
+    packs.forEach(h=>{
+      const hay=(h.title+" "+h.description+" "+(h.display_categories||[]).join(" ")).toLowerCase();
+      h._score=wantTerms.filter(t=>hay.includes(t.split(" ")[0])).length*10+Math.log10(h.downloads+1)*3;
+    });
+    packs.sort((a,b)=>b._score-a._score);
     // Remove os que contêm o que a pessoa não quer
     if(dontTerms.length){
       packs=packs.filter(p=>{
