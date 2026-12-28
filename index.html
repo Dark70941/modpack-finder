@@ -223,7 +223,8 @@ async function searchCurseForge(query, classId){
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":n}
 function card(p, type){
-  const cats=(p.display_categories||[]).slice(0,4).map(c=>`<span class="tag">${esc(c)}</span>`).join("");
+  const loaders=["fabric","forge","neoforge","quilt"].filter(l=>(p.categories||[]).includes(l));
+  const cats=[...loaders,...(p.display_categories||[])].slice(0,5).map(c=>`<span class="tag">${esc(c)}</span>`).join("");
   const vers=(p.versions||[]).slice(-3).join(", ");
   const yt=`https://www.youtube.com/results?search_query=${encodeURIComponent(p.title+" official trailer showcase minecraft")}`;
   return `<div class="card">
