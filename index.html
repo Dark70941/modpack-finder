@@ -88,6 +88,30 @@ h1{margin:18px 0 22px;line-height:1.15}
 .langs,.chip.lang{margin-top:4px}
 body.dark h1 span{background:#9be15d;color:#17300a;border-color:#0d0918;box-shadow:5px 5px 0 #0d0918}
 body.dark h1{color:#f3eaff}
+
+/* v2: selos, favoritos, autocomplete, historico */
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.badges{display:flex;flex-wrap:wrap;gap:7px}
+.badge{border:2px solid #111;padding:3px 10px;font-size:.78rem;font-weight:900;text-transform:uppercase;box-shadow:2px 2px 0 #111}
+.badge.quests{background:#ffe08a;color:#111}.badge.kitchen{background:#c9b8ff;color:#111}.badge.server{background:#a8e6ff;color:#111}.badge.semantic{background:#ffb3d1;color:#111}
+.cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.favbtn{background:#fff;color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:6px 12px;font-size:1rem;font-weight:900;cursor:pointer;font-family:inherit;transition:.12s}
+.favbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+.favbtn.on{background:#ffb3d1}
+.suggest-wrap{position:relative}
+.suggest{position:absolute;left:0;right:0;top:100%;z-index:20;margin:6px 0 0;padding:0;list-style:none;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 #111;max-height:260px;overflow:auto}
+.suggest li{padding:11px 15px;font-weight:700;cursor:pointer;border-bottom:2px solid #111}
+.suggest li:last-child{border-bottom:none}
+.suggest li:hover,.suggest li.sel{background:#b6f09c}
+.saved-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.smallbtn{background:#fff;color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:8px 15px;cursor:pointer;font-weight:800;text-transform:uppercase;font-size:.8rem;font-family:inherit}
+.smallbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+body.dark .badge{border-color:#0d0918;box-shadow:2px 2px 0 #0d0918}
+body.dark .favbtn,body.dark .smallbtn{background:#1f1833;color:#ffd6f2;border-color:#0d0918;box-shadow:3px 3px 0 #0d0918}
+body.dark .favbtn.on{background:#ff8fc0;color:#241436}
+body.dark .suggest{background:#2b2144;color:#f3eaff;border-color:#0d0918;box-shadow:6px 6px 0 #0d0918}
+body.dark .suggest li{border-color:#0d0918}
+body.dark .suggest li:hover,body.dark .suggest li.sel{background:#9be15d;color:#17300a}
 </style>
 </head>
 <body>
@@ -103,7 +127,7 @@ body.dark h1{color:#f3eaff}
 
   <div class="box">
     <label for="want" id="l-want">O que você quer no modpack?</label>
-    <textarea id="want" placeholder="Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito"></textarea>
+    <div class="suggest-wrap"><textarea id="want" autocomplete="off" placeholder="Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito"></textarea><ul id="suggest" class="suggest" hidden></ul></div>
     <div class="chips">
       <button class="chip" data-ex="tecnologia e automação de máquinas, bem completo">⚙️ Tecnologia</button>
       <button class="chip" data-ex="magia, exploração e aventura com dungeons">🧙 Magia e aventura</button>
@@ -132,6 +156,14 @@ body.dark h1{color:#f3eaff}
         </select>
       </div>
       <div>
+        <label for="sort" id="l-sort">Ordenar por</label>
+        <select id="sort">
+          <option value="relevance" id="o-sort-rel">Relevância</option>
+          <option value="downloads" id="o-sort-dl">Mais downloads</option>
+          <option value="recent" id="o-sort-new">Atualizado recentemente</option>
+        </select>
+      </div>
+      <div>
         <label for="pc" id="l-pc">Seu PC</label>
         <select id="pc">
           <option value="">Normal</option>
@@ -144,13 +176,19 @@ body.dark h1{color:#f3eaff}
     <p class="note" id="status"></p>
   </div>
 
+  <div class="box" id="savedBox" hidden>
+    <h2 style="margin-top:0" id="h-saved">⭐ Favoritos e histórico</h2>
+    <div id="favArea"></div>
+    <div id="histArea"></div>
+  </div>
+
   <div id="results"></div>
 
   <div class="box" style="margin-top:28px">
     <h2 style="margin-top:0" id="h-mod">Procurar um mod específico</h2>
     <p class="note" id="n-mod">Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.</p>
     <label for="modq" id="l-modq">Que mod você procura?</label>
-    <input id="modq" placeholder="Ex.: mochila, minimapa, armas, voar, barcos melhores">
+    <div class="suggest-wrap"><input id="modq" autocomplete="off" placeholder="Ex.: mochila, minimapa, armas, voar, barcos melhores"><ul id="suggestMod" class="suggest" hidden></ul></div>
     <button id="gomod" class="big">Procurar mod</button>
     <div id="modresults" style="margin-top:16px"></div><p class="note" id="warn" style="margin-top:14px;border:3px solid #111;background:#ffe08a;padding:12px 16px;font-weight:600;box-shadow:4px 4px 0 #111"></p>
   </div>
@@ -241,9 +279,60 @@ MAP.push(
   [/arma de fogo|tiro|guns|shooter/i,["guns","shooter"]],
   [/vampiro|vampire|lobisomem|werewolf/i,["vampire","werewolf"]],
 );
+function normTxt(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function lev(a,b){
+  if(Math.abs(a.length-b.length)>2) return 99;
+  const dp=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);
+  for(let j=0;j<=b.length;j++) dp[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++)
+    dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return dp[a.length][b.length];
+}
+// Palavras-chave canonicas dos temas: servem p/ corrigir erro de digitacao
+// (pokemom->pokemon, terrror->terror, maggia->magia) sem substring solta.
+const TYPO_KEYS={
+  pokemon:["pokemon","cobblemon"],terror:["horror","monsters"],magia:["magic"],
+  tecnologia:["technology","automation"],medieval:["medieval","rpg"],skyblock:["skyblock"],
+  cozy:["cozy","farming","building"],anime:["anime"],dinossauro:["dinosaurs","jurassic"],
+  pirata:["pirate","ocean"],vampiro:["vampire","werewolf"],zumbi:["zombie","apocalypse"],
+  dragao:["dragons"],heroi:["superhero","superheroes"],superheroi:["superhero","superheroes"],
+  exploracao:["adventure","exploration"],aventura:["adventure","exploration"],
+  construcao:["decoration","building"],sobrevivencia:["survival","hardcore"],
+  automacao:["technology","automation"],maquina:["technology","machines"],
+  pesca:["fishing"],fazenda:["farming","crops"],espada:["swords","weapons"],
+  armadura:["armor","shield"],mochila:["storage","backpack"],minimapa:["minimap","map"],
+  chefao:["bosses","dungeons"],oceano:["ocean","aquatic"],floresta:["biomes","nature"],
+  inverno:["winter","snow"],realista:["realistic","realism"],hardcore:["survival","hardcore"],
+  naruto:["naruto","anime"],cobblemon:["pokemon","cobblemon"],rlcraft:["rlcraft","rlfabric"],
+  horror:["horror","monsters"],magic:["magic"],technology:["technology","automation"],
+  adventure:["adventure","exploration"],building:["decoration","building"],
+  farming:["farming","food"],fishing:["fishing"],zombie:["zombie","apocalypse"],
+  dragons:["dragons"],superhero:["superhero","superheroes"],dinosaurs:["dinosaurs"],
+  pirate:["pirate","ocean"],vampire:["vampire","werewolf"],winter:["winter","snow"],
+  ocean:["ocean","aquatic"],quests:["rpg","quests"],missoes:["rpg","quests"],
+  misiones:["rpg","quests"],tecnologia2:["technology"]
+};
+function correctWord(w){
+  const n=normTxt(w);
+  if(TYPO_KEYS[n]) return n;
+  if(n.length<5) return w;
+  let best=null,bestD=99;
+  for(const k of Object.keys(TYPO_KEYS)){
+    if(k[0]!==n[0]) continue;
+    const d=lev(n,k), max=n.length>=8?2:1;
+    if(d<=max&&d<bestD){best=k;bestD=d;}
+  }
+  return best||w;
+}
 function terms(text){
   const out=new Set();
   for(const [re,words] of MAP) if(re.test(text)) words.forEach(w=>out.add(w));
+  // erro de digitacao: token inteiro parecido com tema conhecido
+  for(const tok of normTxt(text).split(/[^a-z0-9]+/).filter(Boolean)){
+    if(TYPO_KEYS[tok]) continue;
+    const fixed=correctWord(tok);
+    if(fixed!==tok&&TYPO_KEYS[fixed]) TYPO_KEYS[fixed].forEach(w=>out.add(w));
+  }
   return [...out];
 }
 async function search(query, type, extraFacets=[], limit=6){
@@ -272,29 +361,210 @@ async function searchCurseForge(query, classId){
 }
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":n}
+const L10N={
+pt:{dl:"Download oficial",vid:"▶ Vídeos",downloads:"downloads",versions:"versões",ram:"RAM est.",updated:"atualizado em",quests:"📜 Com missões",kitchen:"🍲 Livre / kitchen sink",server:"🖥️ Bom pra servidor",semantic:"🧠 Índice semântico",fav:"Favoritar",unfav:"Remover dos favoritos",empty:"Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader."},
+en:{dl:"Official download",vid:"▶ Videos",downloads:"downloads",versions:"versions",ram:"Est. RAM",updated:"updated",quests:"📜 With quests",kitchen:"🍲 Freeform / kitchen sink",server:"🖥️ Server-friendly",semantic:"🧠 Semantic index",fav:"Favorite",unfav:"Remove from favorites",empty:"Nothing found with these criteria. Try loosening the version or loader."},
+es:{dl:"Descarga oficial",vid:"▶ Videos",downloads:"descargas",versions:"versiones",ram:"RAM est.",updated:"actualizado el",quests:"📜 Con misiones",kitchen:"🍲 Libre / kitchen sink",server:"🖥️ Bueno para servidor",semantic:"🧠 Índice semántico",fav:"Favorito",unfav:"Quitar de favoritos",empty:"Nada encontrado con estos criterios. Prueba aflojar la versión o el loader."}};
+function lang(){const l=localStorage.getItem("mf-lang");return L10N[l]?l:"pt";}
+function T(){return L10N[lang()];}
+// Estimativa de RAM (faixa) a partir de sinais reais: pack pesado conhecido,
+// categoria lightweight/kitchen-sink, contagem de mods citada na descricao,
+// combinacao de categorias. Nao e medicao: o rotulo diz "est.".
+function estimateRam(p){
+  const cats=(p.categories||[]).concat(p.display_categories||[]).concat(p.tags||[]);
+  const hay=normTxt(p.title+" "+(p.description||""));
+  if(typeof FAMOUS_HEAVY!=="undefined"&&FAMOUS_HEAVY.has(p.slug))
+    return /all-the-mods|atm/.test(p.slug)?[8,12]:[6,8];
+  const m=hay.match(/(\d{2,3})\+?\s*mods/);
+  if(m){const n=+m[1];return n<60?[2,3]:n<120?[3,4]:n<200?[4,6]:n<300?[6,8]:[8,12];}
+  if(cats.includes("lightweight")||cats.includes("optimization")||/lightweight|otimizad|performance pack/.test(hay)) return [2,3];
+  if(cats.includes("kitchen-sink")||/kitchen.?sink/.test(hay)) return [6,8];
+  const big=["technology","magic","adventure","quests"].filter(c=>cats.includes(c)).length;
+  if(big>=3) return [4,6];
+  if(cats.includes("technology")||cats.includes("magic")) return [4,6];
+  if(/vanilla/.test(hay)) return [2,4];
+  return [3,5];
+}
+function badges(p){
+  const cats=(p.categories||[]).concat(p.display_categories||[]).concat(p.tags||[]);
+  const hay=normTxt(p.title+" "+(p.description||"")+" "+cats.join(" "));
+  const out=[];
+  if(cats.includes("quests")||/\bquests?\b|questing|missoes|misiones|ftb quests/.test(hay)) out.push(`<span class="badge quests">${T().quests}</span>`);
+  else if(cats.includes("kitchen-sink")||/kitchen.?sink/.test(hay)) out.push(`<span class="badge kitchen">${T().kitchen}</span>`);
+  if(cats.includes("multiplayer")||/multiplayer|server[- ]friendly|bom pra servidor|play with friends|jogar com amigos|co-?op\b/.test(hay)) out.push(`<span class="badge server">${T().server}</span>`);
+  if(p._semantic) out.push(`<span class="badge semantic">${T().semantic}</span>`);
+  return out.length?`<div class="badges">${out.join("")}</div>`:"";
+}
+const CARD_REGISTRY=new Map();
 function card(p, type){
-  const loaders=["fabric","forge","neoforge","quilt"].filter(l=>(p.categories||[]).includes(l));
+  CARD_REGISTRY.set(String(p.project_id),{p,type});
+  const loaders=["fabric","forge","neoforge","quilt"].filter(l=>(p.categories||[]).includes(l)||(p.loaders||[]).includes(l));
   const cats=[...loaders,...(p.display_categories||[])].slice(0,5).map(c=>`<span class="tag">${esc(c)}</span>`).join("");
   const vers=(p.versions||[]).slice(-3).join(", ");
   const yt=`https://www.youtube.com/results?search_query=${encodeURIComponent(p.title+" official trailer showcase minecraft")}`;
+  const fav=isFav(p.project_id);
+  const ram=type==="modpack"?estimateRam(p):null;
+  const upd=p.date_modified?new Date(p.date_modified).toLocaleDateString(lang()==="pt"?"pt-BR":lang()==="es"?"es-ES":"en-US"):"";
+  const meta=[`⬇️ ${fmt(p.downloads)} ${T().downloads}`];
+  if(vers) meta.push(`${T().versions}: ${esc(vers)}`);
+  if(ram) meta.push(`💾 ${T().ram}: ~${ram[0]}–${ram[1]} GB`);
+  if(upd) meta.push(`🗓️ ${T().updated} ${upd}`);
   return `<div class="card">
+    <div class="cardtop">
     ${p.icon_url?`<img class="icon" src="${p.icon_url}" alt="" onerror="this.outerHTML='<div class=avatar>${esc(p.title[0])}</div>'">`:`<div class="avatar">${esc(p.title[0])}</div>`}
+    <button class="favbtn${fav?" on":""}" data-fav="${esc(String(p.project_id))}" title="${fav?T().unfav:T().fav}" aria-label="${fav?T().unfav:T().fav}">${fav?"♥":"♡"}</button>
+    </div>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.description)}</p>
+    ${badges(p)}
     <div class="tags">${cats}</div>
-    <div class="meta">⬇️ ${fmt(p.downloads)} downloads · versões: ${esc(vers)}</div>
+    <div class="meta">${meta.join(" · ")}</div>
     <div class="links">
-      <a class="btn" href="${p._cf||`https://modrinth.com/${type}/${p.slug}`}" target="_blank" rel="noopener">Download oficial</a>
-      <a class="btn ghost" href="${yt}" target="_blank" rel="noopener">▶ Vídeos</a>
+      <a class="btn" href="${p._cf||`https://modrinth.com/${type}/${p.slug}`}" target="_blank" rel="noopener">${T().dl}</a>
+      <a class="btn ghost" href="${yt}" target="_blank" rel="noopener">${T().vid}</a>
     </div>
   </div>`;
 }
 function section(title, hits, type){
-  if(!hits.length) return `<h2>${title}</h2><p class="note">Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader.</p>`;
+  if(!hits.length) return `<h2>${title}</h2><p class="note">${T().empty}</p>`;
   return `<h2>${title}</h2><div class="grid">${hits.map(h=>card(h,type)).join("")}</div>`;
 }
 const $=id=>document.getElementById(id);
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("want").value=c.dataset.ex;});
+// ---- estado p/ ordenar sem nova busca ----
+let lastResults=null, lastModResults=null;
+function sortHits(hits){
+  const mode=$("sort")?$("sort").value:"relevance";
+  const arr=[...hits];
+  if(mode==="downloads") arr.sort((a,b)=>(b.downloads||0)-(a.downloads||0));
+  else if(mode==="recent") arr.sort((a,b)=>(Date.parse(b.date_modified||0)||0)-(Date.parse(a.date_modified||0)||0));
+  else arr.sort((a,b)=>(b._score||0)-(a._score||0));
+  return arr;
+}
+const SECT={pt:{packs:"🎒 Modpacks que combinam com você",mods:"🧩 Mods na mesma vibe (sugestões pra adicionar)",shaders:"✨ Shaders recomendados",found:"Mods encontrados",filtered:d=>`🚫 Filtramos resultados com: <b>${d}</b>. Se o modpack escolhido ainda tiver um mod desses, abra a pasta <code>mods</code> da instância, apague o arquivo <code>.jar</code> dele e teste abrir o jogo — se crashar, algum outro mod dependia dele; restaure o arquivo.`},
+en:{packs:"🎒 Modpacks that match you",mods:"🧩 Mods in the same vibe (suggestions to add)",shaders:"✨ Recommended shaders",found:"Mods found",filtered:d=>`🚫 We filtered out results with: <b>${d}</b>. If your chosen modpack still has one of those mods, open the instance <code>mods</code> folder, delete its <code>.jar</code> file and test launching the game — if it crashes, another mod depended on it; restore the file.`},
+es:{packs:"🎒 Modpacks que combinan contigo",mods:"🧩 Mods en el mismo estilo (sugerencias para agregar)",shaders:"✨ Shaders recomendados",found:"Mods encontrados",filtered:d=>`🚫 Filtramos resultados con: <b>${d}</b>. Si el modpack elegido aún tiene uno de esos mods, abre la carpeta <code>mods</code> de la instancia, borra su archivo <code>.jar</code> y prueba abrir el juego — si crashea, otro mod dependía de él; restaura el archivo.`}};
+function renderResults(){
+  if(!lastResults) return;
+  const t=SECT[lang()];
+  let html=section(t.packs,sortHits(lastResults.packs).slice(0,6),"modpack");
+  if(lastResults.dont) html+=`<p class="note" style="margin-top:10px">${t.filtered(esc(lastResults.dont))}</p>`;
+  html+=section(t.mods,sortHits(lastResults.mods).slice(0,6),"mod");
+  html+=section(t.shaders,sortHits(lastResults.shaders).slice(0,4),"shader");
+  $("results").innerHTML=html;
+}
+function renderModResults(){
+  if(!lastModResults) return;
+  $("modresults").innerHTML=section(SECT[lang()].found,sortHits(lastModResults).slice(0,6),"mod");
+}
+// ---- favoritos + historico (localStorage, sem conta) ----
+function loadJSON(k,fb){try{return JSON.parse(localStorage.getItem(k))||fb;}catch(e){return fb;}}
+function getFavs(){return loadJSON("mf-favs",[]);}
+function isFav(id){return getFavs().some(f=>String(f.p.project_id)===String(id));}
+function toggleFav(id){
+  let favs=getFavs();
+  if(favs.some(f=>String(f.p.project_id)===String(id))) favs=favs.filter(f=>String(f.p.project_id)!==String(id));
+  else{const reg=CARD_REGISTRY.get(String(id)); if(!reg) return;
+    const p={...reg.p}; delete p._score; favs.unshift({p,type:reg.type});}
+  localStorage.setItem("mf-favs",JSON.stringify(favs.slice(0,60)));
+  renderSaved(); renderResults(); renderModResults();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-fav]"); if(b){toggleFav(b.dataset.fav);return;}
+  const h=e.target.closest("[data-hist]"); if(h){
+    const item=loadJSON("mf-history",[])[+h.dataset.hist]; if(!item) return;
+    $("want").value=item.want; $("dont").value=item.dont||"";
+    $("version").value=item.version||""; $("loader").value=item.loader||""; $("pc").value=item.pc||"";
+    $("go").click(); window.scrollTo({top:0,behavior:"smooth"});
+  }
+  if(e.target.id==="clearHist"){localStorage.removeItem("mf-history");renderSaved();}
+  if(e.target.id==="clearFavs"){localStorage.setItem("mf-favs","[]");renderSaved();renderResults();renderModResults();}
+});
+function pushHistory(item){
+  let hist=loadJSON("mf-history",[]).filter(x=>x.want!==item.want||x.dont!==item.dont);
+  hist.unshift(item); localStorage.setItem("mf-history",JSON.stringify(hist.slice(0,12)));
+}
+const SAVED_T={pt:{title:"⭐ Favoritos e histórico",favs:"♥ Seus favoritos",hist:"🕘 Buscas recentes (clique pra repetir)",clearHist:"Limpar histórico",clearFavs:"Limpar favoritos"},
+en:{title:"⭐ Favorites and history",favs:"♥ Your favorites",hist:"🕘 Recent searches (click to repeat)",clearHist:"Clear history",clearFavs:"Clear favorites"},
+es:{title:"⭐ Favoritos e historial",favs:"♥ Tus favoritos",hist:"🕘 Búsquedas recientes (clic para repetir)",clearHist:"Limpiar historial",clearFavs:"Limpiar favoritos"}};
+function renderSaved(){
+  const favs=getFavs(), hist=loadJSON("mf-history",[]), t=SAVED_T[lang()];
+  const box=$("savedBox"); if(!box) return;
+  box.hidden=!favs.length&&!hist.length;
+  $("h-saved").textContent=t.title;
+  $("favArea").innerHTML=favs.length?`<p class="note"><b>${t.favs}</b></p><div class="grid">${favs.map(f=>card(f.p,f.type)).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearFavs">${t.clearFavs}</button></div>`:"";
+  $("histArea").innerHTML=hist.length?`<p class="note" style="margin-top:18px"><b>${t.hist}</b></p><div class="chips">${hist.map((x,i)=>`<button class="chip" data-hist="${i}">${esc(x.want.slice(0,60))}</button>`).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearHist">${t.clearHist}</button></div>`:"";
+}
+// ---- autocomplete: so sugere o que a busca sabe responder ----
+const SUGGEST={
+pt:["tecnologia e automação de máquinas","magia, exploração e aventura com dungeons","terror e sobrevivência difícil","construção e decoração, visual bonito","leve e otimizado, vanilla melhorado","pokemon / cobblemon","demon slayer anime","naruto anime","super-herói","medieval com castelos e dragões","skyblock com tecnologia","cozy: fazenda e construção aconchegante","dinossauros e jurassic","pirata e oceano","vampiro e lobisomem","zumbi apocalipse","vila com NPCs e comércio","inverno e neve","exploração com chefões","RPG com missões e classes","sobrevivência realista com temperatura e sede","progressão difícil estilo RLCraft"],
+en:["technology and machine automation","magic, exploration and adventure with dungeons","horror and hard survival","building and decoration, beautiful visuals","lightweight optimized vanilla plus","pokemon / cobblemon","demon slayer anime","naruto anime","superhero","medieval castles and dragons","skyblock with technology","cozy farming and building","dinosaurs jurassic","pirate ocean adventure","vampire and werewolf","zombie apocalypse","village with NPCs","winter and snow","exploration with bosses","RPG with quests and classes","realistic survival with temperature and thirst"],
+es:["tecnología y automatización de máquinas","magia, exploración y aventura con mazmorras","terror y supervivencia difícil","construcción y decoración","ligero y optimizado, vanilla mejorado","pokemon / cobblemon","demon slayer anime","naruto anime","superhéroe","medieval con castillos y dragones","skyblock con tecnología","cozy: granja y construcción acogedora","dinosaurios jurassic","pirata y océano","vampiro y hombre lobo","zombi apocalipsis","pueblo con NPCs","invierno y nieve","exploración con jefes","RPG con misiones y clases","supervivencia realista con temperatura"]};
+const SUGGEST_MOD={
+pt:["mochila","minimapa","armas e espadas","voar / elytra","barcos melhores","armazenamento e baús","mapa do mundo","dragões","fazenda e comida","automação com Create","magia com Botania","animais e pets"],
+en:["backpack","minimap","weapons and swords","flying / elytra","better boats","storage and chests","world map","dragons","farming and food","Create automation","Botania magic","animals and pets"],
+es:["mochila","minimapa","armas y espadas","volar / elytra","barcos mejores","almacenamiento y cofres","mapa del mundo","dragones","granja y comida","automatización con Create","magia con Botania","animales y mascotas"]};
+function setupSuggest(inputId,listId,base){
+  const input=$(inputId), list=$(listId); if(!input||!list) return;
+  const pool=()=>[...(base[lang()]||base.pt),...FAMOUS.map(f=>f.title)];
+  function hide(){list.hidden=true;list.innerHTML="";}
+  input.addEventListener("input",()=>{
+    const q=normTxt(input.value.trim());
+    if(q.length<2){hide();return;}
+    const last=q.split(/\s+/).pop();
+    const hits=pool().filter(s=>{
+      const n=normTxt(s);
+      return n.includes(q)||n.split(/[^a-z0-9]+/).some(w=>w.startsWith(last)||(last.length>=5&&lev(last,w)<=1));
+    }).slice(0,6);
+    if(!hits.length){hide();return;}
+    list.innerHTML=hits.map(h=>`<li>${esc(h)}</li>`).join("");
+    list.hidden=false;
+    list.querySelectorAll("li").forEach(li=>li.onclick=()=>{input.value=li.textContent;hide();input.focus();});
+  });
+  input.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
+  document.addEventListener("click",e=>{if(!e.target.closest(".suggest-wrap"))hide();});
+}
+// ---- indice semantico local (TF-IDF + conceitos; nao e embeddings de IA) ----
+let _semIndex=null,_semPromise=null;
+function loadSemantic(){
+  if(_semIndex) return Promise.resolve(_semIndex);
+  if(!_semPromise) _semPromise=fetch("semantic-index.json").then(r=>r.ok?r.json():null)
+    .then(d=>{_semIndex=d;return d;}).catch(()=>null);
+  return _semPromise;
+}
+function semanticSearch(idx,want,dontTerms){
+  if(!idx||!idx.docs) return [];
+  const toks=normTxt(want).split(/[^a-z0-9]+/).filter(t=>t.length>2).map(t=>correctWord(t));
+  const q={};
+  for(const t of toks) q[t]=(q[t]||0)+1;
+  for(const [cid,words] of Object.entries(idx.concepts||{})){
+    const set=new Set(words.split(" "));
+    const hits=toks.filter(t=>set.has(t)).length;
+    if(hits) q["@"+cid]=hits*3;
+  }
+  const qn=Math.sqrt(Object.values(q).reduce((a,v)=>a+v*v,0))||1;
+  const selVer=$("version").value, selLoader=$("loader").value, light=$("pc").value==="light";
+  const scored=[];
+  for(const d of idx.docs){
+    if(selVer&&!(d.versions||[]).some(v=>v===selVer||v.split(".").slice(0,2).join(".")===selVer.split(".").slice(0,2).join("."))) continue;
+    if(selLoader&&!(d.loaders||[]).includes(selLoader)) continue;
+    const doc={...d,project_id:"sem-"+d.slug};
+    if(light&&(estimateRam(doc)[1]>6||(d.categories||[]).includes("kitchen-sink"))) continue;
+    if(dontTerms.length){
+      const hay=normTxt(d.title+" "+d.description+" "+(d.categories||[]).join(" "));
+      if(dontTerms.some(t=>hay.includes(normTxt(t)))) continue;
+    }
+    let dot=0,dn=0;
+    for(const [t,w] of Object.entries(d.v||{})){dn+=w*w; if(q[t]) dot+=w*q[t];}
+    const sim=dot/(qn*(Math.sqrt(dn)||1));
+    if(sim>0.08) scored.push({...doc,_sim:sim,_semantic:true,_score:sim*40+Math.log10((d.downloads||0)+1)*3});
+  }
+  return scored.sort((a,b)=>b._sim-a._sim).slice(0,8);
+}
+document.querySelectorAll(".chip[data-ex]").forEach(c=>c.onclick=()=>{$("want").value=c.dataset.ex;});
+setupSuggest("want","suggest",SUGGEST);
+setupSuggest("modq","suggestMod",SUGGEST_MOD);
+$("sort").onchange=()=>{renderResults();renderModResults();};
+renderSaved();
 
 $("go").onclick=async()=>{
   const want=$("want").value.trim(), dont=$("dont").value.trim();
@@ -307,7 +577,7 @@ $("go").onclick=async()=>{
     if($("version").value) facets.push([`versions:${$("version").value}`]);
     if($("loader").value) facets.push([`categories:${$("loader").value}`]);
     const stop=new Set("queria quero um uma modpack de do da dos das com que tenha seja para pra e o a os as meu minha algo estilo tipo bem muito mais sem".split(" "));
-    const rawWords=want.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
+    const rawWords=want.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!stop.has(w)).map(w=>correctWord(w));
     const queries=[...new Set([rawWords.join(" "), wantTerms.slice(0,4).join(" "), wantTerms.join(" "), rawWords.slice(-2).join(" ")].filter(Boolean))];
     let packs=[];
     const seen=new Set();
@@ -344,12 +614,21 @@ $("go").onclick=async()=>{
       const selVer=$("version").value;
       const verOk=!selVer || f.versions.some(v=>v===selVer||v.startsWith(selVer.split(".").slice(0,2).join("."))&&selVer.startsWith(v.split(".").slice(0,2).join(".")));
       const selLoader=$("loader").value, fLoader=FAMOUS_LOADER[f.slug];
-      const loaderOk=!selLoader || !fLoader || fLoader===selLoader;
+      const loaderOk=!selLoader || fLoader===selLoader;
       const pcOk=$("pc").value!=="light" || !FAMOUS_HEAVY.has(f.slug);
       if(hits>=2 && verOk && loaderOk && pcOk && !packs.some(p=>p.title.toLowerCase()===f.title.toLowerCase())){
         packs.push({...f,categories:fLoader?[fLoader]:[],_score:hits*10+25});
       }
     }
+    // Indice semantico local: complementa e reranqueia (fallback silencioso)
+    try{
+      const idx=await loadSemantic();
+      for(const h of semanticSearch(idx,want,dontTerms)){
+        const existing=packs.find(x=>x.slug===h.slug||x.title.toLowerCase()===h.title.toLowerCase());
+        if(existing){existing._score=(existing._score||0)+h._sim*20; existing._semantic=true;}
+        else if(!seen.has(h.project_id)){seen.add(h.project_id);packs.push(h);}
+      }
+    }catch(e){}
     const selVer2=$("version").value;
     if(selVer2) packs=packs.filter(p=>!p.versions||p.versions.some(v=>v===selVer2||v.split(".").slice(0,2).join(".")===selVer2.split(".").slice(0,2).join(".")));
     packs.sort((a,b)=>b._score-a._score);
@@ -361,11 +640,24 @@ $("go").onclick=async()=>{
       });
     }
     if($("pc").value==="light"){
-      packs.sort((a,b)=>(/light|optimi|performance|vanilla/i.test(a.title+a.description)?0:1)-(/light|optimi|performance|vanilla/i.test(b.title+b.description)?0:1));
+      // PC fraco vale pra todas as fontes: fora kitchen-sink/pesado estimado
+      packs=packs.filter(p=>estimateRam(p)[1]<=6&&!(p.categories||[]).includes("kitchen-sink"));
+      packs.forEach(p=>{if(/light|optimi|performance|vanilla/i.test(p.title+p.description))p._score=(p._score||0)+8;});
     }
-    packs=packs.slice(0,6);
+    packs.sort((a,b)=>(b._score||0)-(a._score||0));
+    packs=packs.slice(0,12);
     const [mods, shaders]=await Promise.all([
-      search(rawWords.join(" ")||wantTerms.slice(0,3).join(" ")||want,"mod",facets,6),
+      (async()=>{
+        // termos traduzidos primeiro (raw em PT costuma zerar), depois raw/termo a termo
+        const tries=[wantTerms.slice(0,3).join(" "),rawWords.join(" "),wantTerms[0],rawWords[0]].filter(Boolean);
+        const seenM=new Set(), out=[];
+        for(const q of [...new Set(tries)]){
+          for(const h of await search(q,"mod",facets,6))
+            if(!seenM.has(h.project_id)){seenM.add(h.project_id);out.push(h);}
+          if(out.length>=6) break;
+        }
+        return out.slice(0,6);
+      })(),
       (async()=>{
         const theme=/terror|horror|assustador|zumbi|zombie/i.test(want)?"dark horror shader":
           /magia|magic|fantasia|fantasy|medieval|rpg/i.test(want)?"fantasy shader":
@@ -375,14 +667,19 @@ $("go").onclick=async()=>{
         const pcQ=$("pc").value==="light"?"lightweight performance ":"";
         let sh=await search(pcQ+theme,"shader",[],6);
         if(sh.length<4) sh=sh.concat(await search(theme,"shader",[],6));
+        if(sh.length<4) sh=sh.concat(await search(theme.replace("cute pastel","pastel"),"shader",[],6));
+        if(sh.length<4) sh=sh.concat(await search("shader","shader",[],6));
         const seenS=new Set(); return sh.filter(x=>!seenS.has(x.project_id)&&seenS.add(x.project_id)).slice(0,4);
       })(),
     ]);
-    let html=section("🎒 Modpacks que combinam com você",packs,"modpack");
-    if(dont) html+=`<p class="note" style="margin-top:10px">🚫 Filtramos resultados com: <b>${esc(dont)}</b>. Se o modpack escolhido ainda tiver um mod desses, abra a pasta <code>mods</code> da instância, apague o arquivo <code>.jar</code> dele e teste abrir o jogo — se crashar, algum outro mod dependia dele; restaure o arquivo.</p>`;
-    html+=section("🧩 Mods na mesma vibe (sugestões pra adicionar)",mods,"mod");
-    html+=section("✨ Shaders recomendados",shaders,"shader");
-    res.innerHTML=html;
+    const modsFiltered=dontTerms.length?mods.filter(m=>{
+      const hay=(m.title+" "+m.description+" "+(m.display_categories||[]).join(" ")).toLowerCase();
+      return !dontTerms.some(t=>hay.includes(t));
+    }):mods;
+    lastResults={packs,mods:modsFiltered,shaders,dont};
+    pushHistory({want,dont,version:$("version").value,loader:$("loader").value,pc:$("pc").value});
+    renderSaved();
+    renderResults();
     status.textContent="";
   }catch(e){
     status.innerHTML=`<span class="err">Deu erro na busca (${esc(e.message)}). Confere sua internet e tenta de novo.</span>`;
@@ -394,8 +691,11 @@ $("gomod").onclick=async()=>{
   $("gomod").disabled=true;
   try{
     const t=terms(q);
-    const hits=await search(t.join(" ")||q,"mod",[],6);
-    $("modresults").innerHTML=section("Mods encontrados",hits,"mod");
+    const qFixed=q.split(/\s+/).map(w=>correctWord(w)).join(" ");
+    const hits=await search(t.join(" ")||qFixed,"mod",[],8);
+    hits.forEach((h,i)=>h._score=100-i);
+    lastModResults=hits;
+    renderModResults();
   }catch(e){$("modresults").innerHTML=`<p class="err">Erro na busca (${esc(e.message)}).</p>`;}
   finally{$("gomod").disabled=false;}
 };
@@ -406,19 +706,19 @@ const I18N={
 pt:{sub:'Descreva o modpack dos seus sonhos e o que você <b>não</b> quer nele. A gente busca modpacks, mods e shaders reais no Modrinth e devolve os que combinam com a sua vibe — com link oficial de download.',
 want:"O que você quer no modpack?",wantPh:"Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito",
 dont:"O que você NÃO quer? (opcional)",dontPh:"Ex.: sem pesca, sem terror, nada de magia",
-version:"Versão do Minecraft",loader:"Loader",pc:"Seu PC",go:"🔍 Achar meu modpack",
+version:"Versão do Minecraft",loader:"Loader",pc:"Seu PC",go:"🔍 Achar meu modpack",sort:"Ordenar por",sortRel:"Relevância",sortDl:"Mais downloads",sortNew:"Atualizado recentemente",
 hmod:"Procurar um mod específico",nmod:"Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.",
 lmodq:"Que mod você procura?",modqPh:"Ex.: mochila, minimapa, armas, voar, barcos melhores",gomod:"Procurar mod",warn:"⚠️ Não achou nada? Tenta procurar em inglês (ex.: swords, backpack, minimap) — a maioria dos mods tem nome e descrição em inglês."},
 en:{sub:'Describe the modpack of your dreams and what you <b>don\'t</b> want in it. We search real modpacks, mods and shaders on Modrinth and return the ones that match your vibe — with official download links.',
 want:"What do you want in your modpack?",wantPh:"E.g.: I want technology and exploration, machine automation, dungeons to explore and beautiful visuals",
 dont:"What do you NOT want? (optional)",dontPh:"E.g.: no fishing, no horror, no magic",
-version:"Minecraft version",loader:"Loader",pc:"Your PC",go:"🔍 Find my modpack",
+version:"Minecraft version",loader:"Loader",pc:"Your PC",go:"🔍 Find my modpack",sort:"Sort by",sortRel:"Relevance",sortDl:"Most downloads",sortNew:"Recently updated",
 hmod:"Search for a specific mod",nmod:"Looking for a specific kind of mod? Describe it here and we will search.",
 lmodq:"What mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod",warn:"⚠️ Found nothing? Try searching in English (e.g. swords, backpack, minimap) — most mods are named and described in English."},
 es:{sub:'Describe el modpack de tus sueños y lo que <b>no</b> quieres en él. Buscamos modpacks, mods y shaders reales en Modrinth y devolvemos los que combinan con tu estilo, con enlace oficial de descarga.',
 want:"¿Qué quieres en tu modpack?",wantPh:"Ej.: quiero tecnología y exploración, automatización de máquinas, mazmorras para explorar y un visual bonito",
 dont:"¿Qué NO quieres? (opcional)",dontPh:"Ej.: sin pesca, sin terror, nada de magia",
-version:"Versión de Minecraft",loader:"Loader",pc:"Tu PC",go:"🔍 Encontrar mi modpack",
+version:"Versión de Minecraft",loader:"Loader",pc:"Tu PC",go:"🔍 Encontrar mi modpack",sort:"Ordenar por",sortRel:"Relevancia",sortDl:"Más descargas",sortNew:"Actualizado recientemente",
 hmod:"Buscar un mod específico",nmod:"¿Buscas un mod de algo específico? Descríbelo aquí y lo buscamos.",
 lmodq:"¿Qué mod buscas?",modqPh:"Ej.: mochila, minimapa, armas, volar, barcos mejores",gomod:"Buscar mod",warn:"⚠️ ¿No encontraste nada? Prueba buscar en inglés (ej.: swords, backpack, minimap) — la mayoría de los mods están en inglés."}
 };
@@ -439,7 +739,12 @@ function setLang(l){
   document.getElementById("l-modq").textContent=t.lmodq;
   document.getElementById("modq").placeholder=t.modqPh;
   document.getElementById("gomod").textContent=t.gomod; const w=document.getElementById("warn"); if(w&&t.warn)w.textContent=t.warn;
+  if(t.sort){document.getElementById("l-sort").textContent=t.sort;
+    document.getElementById("o-sort-rel").textContent=t.sortRel;
+    document.getElementById("o-sort-dl").textContent=t.sortDl;
+    document.getElementById("o-sort-new").textContent=t.sortNew;}
   localStorage.setItem("mf-lang",l);
+  if(typeof renderSaved==="function"){renderSaved();renderResults();renderModResults();}
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 const themeBtn=document.getElementById("themeBtn");

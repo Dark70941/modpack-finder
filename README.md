@@ -1,31 +1,49 @@
-# Modpack Finder (protótipo)
+# Modpack Finder
 
-Site onde a pessoa descreve, em português e com as próprias palavras, o modpack de Minecraft que quer jogar — e também o que **não** quer nele. O site busca modpacks, mods e shaders reais na API pública do [Modrinth](https://modrinth.com) e devolve os que combinam com a vibe pedida, com imagem, descrição e link oficial de download.
+Site onde a pessoa descreve, em português, inglês ou espanhol e com as próprias palavras, o modpack de Minecraft que quer jogar — e também o que **não** quer nele. O site busca modpacks, mods e shaders reais na API pública do [Modrinth](https://modrinth.com), complementa com um catálogo manual dos modpacks/mods famosos do CurseForge e com um índice semântico local, e devolve os que combinam com a vibe pedida, com imagem, descrição e link oficial de download.
 
-## O que já funciona neste protótipo
+Publicado em https://dark70941.github.io/modpack-finder/ (repo `Dark70941/modpack-finder`).
 
-- Prompt livre em português ("quero tecnologia e exploração, visual bonito") traduzido para termos/categorias de busca
-- Campo "o que você NÃO quer" — filtra resultados indesejados e orienta como remover um mod com segurança (checando dependências)
-- Filtros de versão do Minecraft, loader (Fabric/Forge/NeoForge/Quilt) e força do PC (leve vs. pesado)
-- Sugestões de mods na mesma vibe do pedido
-- Sugestões de shaders (leves para PC fraco, realistas para PC forte)
-- Busca separada de mod específico ("quero um mod de mochila")
-- Cards com ícone, descrição, categorias, downloads, versões, link oficial e link de vídeos no YouTube
+## O que funciona
+
+- Prompt livre nos 3 idiomas, traduzido para termos/categorias de busca, com busca também pelas palavras originais (temas nomeados tipo "demon slayer", "pokemon", "super-herói" funcionam)
+- **Tolerância a erro de digitação** nos temas conhecidos ("pokemom", "terrrror", "maggia" são corrigidos), sem casamento por substring solta
+- **Autocomplete** enquanto digita, só com sugestões que a busca sabe responder (temas + títulos do catálogo), nos 3 idiomas
+- Campo "o que você NÃO quer" — filtra resultados indesejados (modpacks e mods sugeridos) e orienta como remover um mod com segurança (checando dependências)
+- Filtros de versão do Minecraft, loader (Fabric/Forge/NeoForge/Quilt) e força do PC, valendo para **todas** as fontes (Modrinth, catálogo manual e índice semântico)
+- **Ordenar por** relevância (padrão), mais downloads ou atualizado recentemente, sem refazer a busca
+- Cards com ícone (ou avatar de letra), descrição, loader como primeira tag, categorias, downloads, versões, **estimativa de RAM** (faixa, ex.: ~4–6 GB) e **data da última atualização** quando a fonte informa
+- **Selos** quando dá pra inferir das categorias/descrição: "Com missões", "Livre / kitchen sink" e "Bom pra servidor" (sem selo quando não dá pra saber)
+- **Favoritos (♥ no card) e histórico de buscas** salvos no navegador (`localStorage`, sem conta), com remover/limpar
+- Sugestões de mods na mesma vibe e shaders seguindo o tema pesquisado (terror→dark, magia/medieval→fantasy, cozy→pastel, PC fraco→leves)
+- Busca separada de mod específico ("quero um mod de mochila"), também com autocomplete
+- Visual neo-brutalista fofo, modo claro e escuro, logo/favicon, rodapé do criador
+
+### Estimativa de RAM (honestidade)
+
+A API de busca do Modrinth não informa tamanho nem contagem de mods do pack. A faixa exibida é uma **estimativa por heurística**: pack pesado conhecido do catálogo manual (ex.: All the Mods ~8–12 GB, RLCraft ~6–8 GB), categoria `lightweight`/`optimization` (~2–3 GB), `kitchen-sink` (~6–8 GB), contagem de mods citada na descrição quando existe, e combinação de categorias (tecnologia+magia+aventura ~4–6 GB). Serve para decidir rápido, não é medição.
+
+### Índice semântico local (item "base gigante", primeira versão honesta)
+
+`semantic-index.json` é um índice **TF-IDF + conceitos multilíngues** — **não são embeddings de IA**. Ele guarda 600 modpacks populares do Modrinth (título, descrição curta, categorias, versões, loaders, downloads, data) com vetores de termos ponderados por IDF, mais uma tabela de 30 conceitos (terror/horror/miedo, magia/magic, tecnologia/technology…) que liga sinônimos em PT/EN/ES. No navegador, o prompt vira um vetor no mesmo espaço e a similaridade de cosseno complementa e reranqueia a busca por palavras-chave (cards que vieram/casaram pelo índice ganham o selo "🧠 Índice semântico"). Sem backend e sem chave de API; o arquivo tem ~500 KB (~125 KB com gzip) e só é baixado na primeira busca. Se ele não carregar (ex.: abrir o `index.html` direto do disco), a busca por palavras-chave continua funcionando sozinha.
+
+Para regenerar/atualizar o índice (usa só a API pública de busca do Modrinth):
+
+```bash
+python3 tools/build_semantic_index.py
+```
+
+Isso reescreve `semantic-index.json` na raiz. Ao publicar, suba `index.html`, `semantic-index.json` e `tools/build_semantic_index.py` juntos.
+
+Limitações desta versão: o índice cobre só os 600 modpacks mais baixados das consultas do gerador (não a base inteira do Modrinth nem o CurseForge), os conceitos são mapeados à mão, e TF-IDF não entende frase nova como um modelo de embeddings entenderia. O próximo salto seria embeddings de verdade gerados offline e servidos como arquivo estático, ou um backend.
 
 ## Como rodar
 
-É um arquivo só: abra o `index.html` no navegador. Não precisa de servidor nem de chave de API (a API do Modrinth é pública).
+Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`) e abra no navegador — assim o índice semântico carrega junto. Abrir o `index.html` direto do disco também funciona para a busca no Modrinth, só sem o índice local. Não precisa de chave de API (a API do Modrinth é pública).
 
-## Ideias para evoluir
+A integração com a API do CurseForge segue pendente de aprovação manual da conta (as chaves retornam 403); por isso os famosos do CurseForge entram pelo catálogo manual com link oficial, sem caixa de chave no site.
 
-- Interpretar o prompt com IA de verdade (embeddings/RAG sobre a base de mods)
-- Ler a lista de mods dentro de cada modpack e avisar exatamente qual remover e o que depende dele
-- Compatibilidade automática: só sugerir mods da mesma versão/loader do modpack escolhido
-- Galeria de imagens e vídeos embutidos nos cards
-- Conta do usuário com favoritos e histórico
+## Testes de busca
 
-## Testes de busca (28 dez 2026)
-100 prompts (50 PT, 30 EN, 20 ES) rodando o código real do site contra a API do Modrinth:
-- 1ª rodada: 64/100 com resultado, 36 vazios, 0 erros.
-- Correções: novos termos (skyblock, vila, biomas, oceano, create, botania, inverno, medieval, cozy, chefões...), bug "fazenda" casando com "end", e busca de reserva termo a termo quando vem pouco resultado.
-- Rodada final: 100/100 com resultado, 0 vazios, 0 erros.
+- 28 dez 2026 (v1): 100 prompts (50 PT, 30 EN, 20 ES) rodando o código real contra a API do Modrinth: 64/100 → correções → 100/100, 0 erros.
+- 28 dez 2026 (v2): 17 buscas reais executando o JS do site contra a API viva — prompt de temperatura/vida real/progressão difícil, super-herói, demon slayer, pokemon, terror, cozy, tecnologia, exclusão (sem pesca), typos (pokemom/terrrror/maggia), EN, ES, filtros de versão/loader/PC fraco — **17/17 com modpacks, 0 erros**, com RAM/data/selos presentes nos cards. As 3 ordenações foram conferidas sobre a mesma busca (sem nova chamada). Favoritos/histórico conferidos com reload em navegador headless, claro e escuro, desktop e mobile, sem overflow horizontal.
