@@ -15,9 +15,10 @@ Publicado em https://dark70941.github.io/modpack-finder/ (repo `Dark70941/modpac
 - **Ordenar por** relevância (padrão), mais downloads ou atualizado recentemente, sem refazer a busca
 - Cards com ícone (ou avatar de letra), descrição, loader como primeira tag, categorias, downloads, versões, **estimativa de RAM** (faixa, ex.: ~4–6 GB) e **data da última atualização** quando a fonte informa
 - **Selos** quando dá pra inferir das categorias/descrição: "Com missões", "Livre / kitchen sink" e "Bom pra servidor" (sem selo quando não dá pra saber)
-- **Favoritos (♥ no card) e histórico de buscas** salvos no navegador (`localStorage`, sem conta), com remover/limpar
+- **Favoritos (coração pixelado no card) e histórico de buscas** salvos no navegador (`localStorage`, sem conta), com remover/limpar
 - Sugestões de mods na mesma vibe e shaders seguindo o tema pesquisado (terror→dark, magia/medieval→fantasy, cozy→pastel, PC fraco→leves)
 - Busca separada de mod específico ("quero um mod de mochila"), também com autocomplete
+- **Ícones pixel art próprios** estilo Minecraft (SVG inline em grade 16x16 com `crispEdges`, sem asset externo): bandeiras, chips, lupa, lua/sol, selos, coração de favorito, downloads/RAM/data, seções, aviso e autocomplete — nenhum emoji de interface
 - Visual neo-brutalista fofo, modo claro e escuro, logo/favicon, rodapé do criador; paleta clara suavizada em 28 dez 2026 (feedback: branco agressivo demais) — superfícies em creme/areia/pastéis aprofundados, sem branco puro, modo escuro inalterado
 
 ### Estimativa de RAM (honestidade)

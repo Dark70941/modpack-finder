@@ -145,16 +145,31 @@ body:not(.dark) .sub,body:not(.dark) .card p,body:not(.dark) .note{color:#3d332a
 body:not(.dark) .meta{color:#5a4b3a}
 body:not(.dark) footer{color:#4a3f33}
 body:not(.dark) #themeBtn{color:#f6ead2}
+
+/* icones pixel art proprios: SVG grade 16x16 com crispEdges, sem asset externo */
+.px{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;shape-rendering:crispEdges;flex:none}
+.px.sm{width:1em;height:1em}
+.chip,.big,.btn,.badge,.smallbtn,#themeBtn{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+.big{display:flex}
+h2{display:inline-flex;align-items:center;gap:.45em}
+.meta .px{width:1.05em;height:1.05em;vertical-align:-.2em}
+.favbtn{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;line-height:0}
+.favbtn .px{width:20px;height:20px}
+.suggest li{display:flex;align-items:center;gap:.5em}
+#warn{display:flex;gap:.55em;align-items:flex-start}
+#warn .px{margin-top:.08em}
+.avatar{text-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.links .btn{overflow-wrap:normal;word-break:normal}
 </style>
 </head>
 <body>
-<button id="themeBtn">🌙 Escuro</button>
+<button id="themeBtn"><span data-px="moon"></span>Escuro</button>
 <div class="wrap">
   <h1><img src="data:image/jpeg;base64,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" alt="Modpack Finder" class="logo"> Modpack <span>Finder</span></h1>
   <div style="display:flex;gap:8px;margin-bottom:16px">
-      <button class="chip lang" data-lang="pt">🇧🇷 Português</button>
-      <button class="chip lang" data-lang="en">🇺🇸 English</button>
-      <button class="chip lang" data-lang="es">🇪🇸 Español</button>
+      <button class="chip lang" data-lang="pt"><span data-px="flag-br"></span>Português</button>
+      <button class="chip lang" data-lang="en"><span data-px="flag-us"></span>English</button>
+      <button class="chip lang" data-lang="es"><span data-px="flag-es"></span>Español</button>
     </div>
     <p class="sub" id="sub">Descreva o modpack dos seus sonhos e o que você <b>não</b> quer nele. A gente busca modpacks, mods e shaders reais no Modrinth e devolve os que combinam com a sua vibe — com link oficial de download.</p>
 
@@ -162,11 +177,11 @@ body:not(.dark) #themeBtn{color:#f6ead2}
     <label for="want" id="l-want">O que você quer no modpack?</label>
     <div class="suggest-wrap"><textarea id="want" autocomplete="off" placeholder="Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito"></textarea><ul id="suggest" class="suggest" hidden></ul></div>
     <div class="chips">
-      <button class="chip" id="chip0" data-ex="tecnologia e automação de máquinas, bem completo">⚙️ Tecnologia</button>
-      <button class="chip" id="chip1" data-ex="magia, exploração e aventura com dungeons">🧙 Magia e aventura</button>
-      <button class="chip" id="chip2" data-ex="terror e sobrevivência difícil, monstros assustadores">👻 Terror</button>
-      <button class="chip" id="chip3" data-ex="construção e decoração, visual bonito e relaxante">🏰 Construção</button>
-      <button class="chip" id="chip4" data-ex="leve e otimizado, vanilla melhorado, qualidade de vida">🍃 Leve / vanilla+</button>
+      <button class="chip" id="chip0" data-ex="tecnologia e automação de máquinas, bem completo"><span data-px="gear"></span>Tecnologia</button>
+      <button class="chip" id="chip1" data-ex="magia, exploração e aventura com dungeons"><span data-px="wizard"></span>Magia e aventura</button>
+      <button class="chip" id="chip2" data-ex="terror e sobrevivência difícil, monstros assustadores"><span data-px="ghost"></span>Terror</button>
+      <button class="chip" id="chip3" data-ex="construção e decoração, visual bonito e relaxante"><span data-px="castle"></span>Construção</button>
+      <button class="chip" id="chip4" data-ex="leve e otimizado, vanilla melhorado, qualidade de vida"><span data-px="leaf"></span>Leve / vanilla+</button>
     </div>
     <label for="dont" id="l-dont">O que você NÃO quer? (opcional)</label>
     <input id="dont" placeholder="Ex.: sem pesca, sem terror, nada de magia">
@@ -205,12 +220,12 @@ body:not(.dark) #themeBtn{color:#f6ead2}
         </select>
       </div>
     </div>
-    <button id="go" class="big">🔍 Achar meu modpack</button>
+    <button id="go" class="big"><span data-px="search"></span>Achar meu modpack</button>
     <p class="note" id="status"></p>
   </div>
 
   <div class="box" id="savedBox" hidden>
-    <h2 style="margin-top:0" id="h-saved">⭐ Favoritos e histórico</h2>
+    <h2 style="margin-top:0" id="h-saved"><span data-px="star"></span>Favoritos e histórico</h2>
     <div id="favArea"></div>
     <div id="histArea"></div>
   </div>
@@ -218,11 +233,11 @@ body:not(.dark) #themeBtn{color:#f6ead2}
   <div id="results"></div>
 
   <div class="box" style="margin-top:28px">
-    <h2 style="margin-top:0" id="h-mod">Procurar um mod específico</h2>
+    <h2 style="margin-top:0" id="h-mod"><span data-px="puzzle"></span>Procurar um mod específico</h2>
     <p class="note" id="n-mod">Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.</p>
     <label for="modq" id="l-modq">Que mod você procura?</label>
     <div class="suggest-wrap"><input id="modq" autocomplete="off" placeholder="Ex.: mochila, minimapa, armas, voar, barcos melhores"><ul id="suggestMod" class="suggest" hidden></ul></div>
-    <button id="gomod" class="big">Procurar mod</button>
+    <button id="gomod" class="big"><span data-px="search"></span>Procurar mod</button>
     <div id="modresults" style="margin-top:16px"></div><p class="note" id="warn" style="margin-top:14px;border:3px solid #111;background:#ffe08a;padding:12px 16px;font-weight:600;box-shadow:4px 4px 0 #111"></p>
   </div>
 
@@ -233,6 +248,18 @@ body:not(.dark) #themeBtn{color:#f6ead2}
 </div>
 
 <script>
+// ---- icones pixel art proprios (grade 16x16, SVG inline, sem asset externo) ----
+const PX_PAL={"#": "#201631", "W": "#fff6e5", "R": "#e63946", "r": "#ff8fa3", "P": "#ff5d8f", "G": "#57cc4a", "g": "#2f9e44", "L": "#b6f09c", "B": "#3a86ff", "b": "#8fd8f2", "N": "#1d3557", "Y": "#ffd166", "O": "#f4842c", "o": "#9c5a24", "T": "#d9a05b", "V": "#7c5cff", "v": "#c9b8ff", "S": "#c7cfda", "s": "#7a8699", "C": "#4ecdc4", "E": "#3d2b1f", "D": "#5b3a8e", "A": "#8a5a2b", "F": "#f2c9d8", "H": "#6ee7ff"};
+const PX_ICONS={"moon": "................/.....####......./...##YYYY##...../..#YYYY#......../..#YYY#........./.#YYY#........../.#YY#.........../.#YY#.........../.#YY#.........../.#YY#.........../.#YYY#........../..#YYY#........./..#YYYY#......../...##YYYY##...../.....####......./................", "sun": ".......OO......./..O....OO....O../...O..OOOO..O.../....OYYYYYYO..../.....YYYYYY...../.OO.YYWYYYYY.OO./..OYYYYYYYYYYO../...YYOYYYYOYY.../...YYYYYYYYYY.../..OYYYYYYYYYYO../.OO.YYYYYYYY.OO./.....YYYYYY...../....OYYYYYYO..../...O..OOOO..O.../..O....OO....O../.......OO.......", "flag-br": "................/.##############./.#GGGGGGGGGGGG#./.#GGGYYYYYYGGG#./.#GGYYBBBBYYGG#./.#GYYBBBBBBYYG#./.#GYBBWWBBBBYG#./.#GYBBBBBBBBYG#./.#GYYBBBBBBYYG#./.#GGYYBBBBYYGG#./.#GGGYYYYYYGGG#./.#GGGGGGGGGGGG#./.##############./................/................/................", "flag-us": "................/.##############./.#NNNRRRRRRRRR#./.#NWNWWRRRRRRR#./.#NNNWWWWWWWWW#./.#NWNWWRRRRRRR#./.#NNNWWWWWWWWW#./.#WWWWRRRRRRRR#./.#RRRRRRRRRRRR#./.#WWWWWWWWWWWW#./.#RRRRRRRRRRRR#./.#WWWWWWWWWWWW#./.##############./................/................/................", "flag-es": "................/.##############./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.#YYYYYYYYYYYY#./.#YYRRYYYYYYYY#./.#YYRRYYYYYYYY#./.#YYYYYYYYYYYY#./.#YYYYYYYYYYYY#./.#YYYYYYYYYYYY#./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.##############./................/................/................", "gear": "......####....../......#ss#....../..##..#ss#..##../.#ss#.#ss#.#ss#./..#ssssssssss#../...#ss####ss#.../.##s#s....s#s##./.#sss..##..sss#./.#sss.#WW#.sss#./.##s#s.##.s#s##./...#ss####ss#.../..#ssssssssss#../.#ss#.#ss#.#ss#./..##..#ss#..##../......#ss#....../......####......", "wizard": ".......##......./......#VV#....../......#VV#....../.....#VVVV#...../.....#VYVV#...../....#VVVVVV#..../....#VVYVVV#..../...#VVVVVVVV#.../...#VVVVYVVV#.../..#VVVVVVVVVV#../.#DDDDDDDDDDDD#./.##DDDYYYYDDD##./....#TTTTTT#..../....#T#TT#T#..../....#TTTTTT#..../.....######.....", "ghost": "................/.....######...../...##WWWWWW##.../..#WWWWWWWWWW#../..#WW##WW##WW#../..#WW##WW##WW#../..#WWWWWWWWWW#../..#WWWW##WWWW#../..#WWWWWWWWWW#../..#WWrWWWWrWW#../..#WWWWWWWWWW#../..#WWWWWWWWWW#../..#WWWWWWWWWW#../..#W#W#WW#W#W#../...#.#..#..#.#../................", "castle": ".......##......./.......#R#....../.......#RR#...../..##...#....##../..#s#..##...#s#./..#ss#....#ss#../..#ssssssssss#../..#sYs####sYs#../..#ssssssssss#../..#sss####sss#../..#sss#EE#sss#../..#sYs#EE#sYs#../..#sss#EE#sss#../..#sss#EE#sss#../..############../................", "leaf": "..........####../........##GGGG#./......##GGLGGGG#/....##GGLGGGGG#./...#GGLGGGGG##../..#GLGGGGG##..../..#GGGGG##....../.#GGGG##......../.#GGG##........./#gGG#.........../#gG#............/##............../................/................/................/................", "search": "....######....../..##bbbbbb##..../.#bbWWbbbbbb#.../.#bWWbbbbbbb#.../#bbbbbbbbbbb#.../#bbbbbbbbbbb#.../#bbbbbbbbbbb#.../.#bbbbbbbbb#..../.#bbbbbbbb#...../..##bbbb##....../....######....../.......##AA#..../........#AA#..../.........#AA#.../..........#AA#../...........##...", "star": ".......##......./......#YY#....../......#YY#....../.....#YYYY#...../.#####YYYY#####./.#YYYYYYYYYYYY#./..#YYYYYYYYYY#../...#YYYYYYYY#.../....#YYYYYY#..../....#YY##YY#..../...#YY#..#YY#.../...#Y#....#Y#.../..##........##../................/................/................", "heart": "................/..####....####../.#RRRR#..#RRRR#./#RWRRRR##RRRRRR#/#RWRRRRRRRRRRRR#/#RRRRRRRRRRRRRR#/.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./..#RRRRRRRRRR#../...#RRRRRRRR#.../....#RRRRRR#..../.....#RRRR#...../......#RR#....../.......##......./................/................", "heart-o": "................/..PPPP....PPPP../.P....P..P....P./P......PP......P/P..............P/P..............P/.P............P./.P............P./..P..........P../...P........P.../....P......P..../.....P....P...../......P..P....../.......PP......./................/................", "scroll": "..##########..../.#TTTTTTTTTT#.../#TWWWWWWWWWW#.../#TWssssssssW#.../.#WWWWWWWWWW#.../.#WssssssssW#.../.#WWWWWWWWWW#.../.#WssssssWW#..../.#WWWWWWWWWW#.../.#WssssssssW#.../.#WWWWWWWWWW#.../#TWWWWWWWWWW#.../#TWWWWWWWWWT#.../.#TTTTTTTTTT#.../..##########..../................", "pot": "....G....G....../...#G#..#G#...../....#....#....../..############../.#ssssssssssss#./#sGGGGGGGGGGGGs#/#sGgGGGGGGgGGs#./.#ssssssssssss#./.#sOOssssssOOs#./..#sOOOOOOOOs#../...#ssssssss#.../....########..../...##......##.../..#OO#....#OO#../..####....####../................", "server": ".##############./.#ssssssssssss#./.#sGGsssssssss#./.#ssssssssssss#./.##############./.#ssssssssssss#./.#sYYsssssssss#./.#ssssssssssss#./.##############./.#ssssssssssss#./.#sRRsssssssss#./.#ssssssssssss#./.##############./................/................/................", "brain": "....####.####.../..##rrrr#rrrr##./.#rrWrrrrrrrrr#./.#rrrr#rrrr#rr#./#rrrrr#rrrrrrr#./#rr#rrrr#rr#rr#./.#rrrrrr#rrrr#../..#rr#rrrr#rr#../.#rrrr#rrrrrr#../#rrr#rrrr#rrrr#./#rrrrrr#rrrr#r#./.#rr#rrrrrr#r#../..##rrrrrrrr##../....########..../................/................", "download": ".......GG......./......#GG#....../......#GG#....../......#GG#....../......#GG#....../....########..../...#GGGGGGGG#.../....#GGGGGG#..../.....#GGGG#...../......#GG#....../.......##......./..gggggggggggg../..g..........g../..gggggggggggg../................/................", "play": "................/....##........../....#GG#......../....#GGG#......./....#GGGG#....../....#GGGGG#...../....#GGGGGG#..../....#GGGGGGG#.../....#GGGGGG#..../....#GGGGG#...../....#GGGG#....../....#GGG#......./....#GG#......../....##........../................/................", "calendar": "..##........##../..#s#......#s#../.##############./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.##############./.#WWWWWWWWWWWW#./.#WssWssWssWW#../.#WWWWWWWWWWWW#./.#WssWssWssWW#../.#WWWWWWWWWWWW#./.#WssWssWWWWW#../.#WWWWWWWWWWWW#./.##############./................/................", "chip": "..g..g..g..g..../..g..g..g..g..../.############.../.#gggggggggg#.../g.#gGGGGGGGGg#.g/g.#gG######Gg#.g/g.#gG#CCCC#Gg#.g/g.#gG#CWWC#Gg#.g/g.#gG#CCCC#Gg#.g/g.#gG######Gg#.g/g.#gGGGGGGGGg#.g/.#gggggggggg#.../.############.../..g..g..g..g..../..g..g..g..g..../................", "backpack": ".....######...../....#AAAAAA#..../...##########.../..#oooooooooo#../..#oTTTTTTTTo#../..#oT######To#../..#oo#YYYY#oo#../..#oo#Y##Y#oo#../..#oo#YYYY#oo#../..#oo######oo#../..#oooooooooo#../..#oo#oooo#oo#../..#oooooooooo#../...##########.../................/................", "puzzle": ".....####......./....#VVVV#....../...#VVVVVV#...../.###VVVVVV###.../.#VVVVVVVVVV#.../.#VVVV##VVVV#.../.#VVV#WW#VVV#.../.#VVV#WW#VVV#.../.#VVVV##VVVV#.../.#VVVVVVVVVV#.../.#VVVVVVVVVV#.../.############.../................/................/................/................", "sparkles": ".......Y......../......YYY...Y.../......YYY..YYY../..Y...YYY..YYY../.YYY..YYY...Y.../.YYY.YYYYY....../..Y.YYYYYYY..Y../....YYYWYYY.YYY./....YYYYYYY.YYY./.....YYYYY...Y../..Y...YYY......./.YYY..YYY......./.YYY..YYY......./..Y....Y......../................/................", "ban": ".....######...../...##RRRRRR##.../..#RRRWWWWRRR#../.#RRWWWWWWWWRR#./.#RWWWWWWWWWR#../#RWWWWWWWWRRWR#./#RWWWWWWWRRWWR#./#RWWWWWRRWWWR#../#RWWWRRWWWWWR#../#RWWRRWWWWWWR#../.#RRRWWWWWWWR#../.#RRRWWWWWWRR#../..#RRRWWWWRRR#../...##RRRRRR##.../.....######...../................", "clock": ".....######...../...##WWWWWW##.../..#WWWWWWWWWW#../.#WWWW##WWWWWW#./.#WWWW##WWWWWW#./#WWWWW##WWWWWWW#/#WWWWW##WWWWWWW#/#WWWWW#####WWWW#/#WWWWWWWWWWWWWW#/.#WWWWWWWWWWWW#./.#WWWWWWWWWWWW#./..#WWWWWWWWWW#../...##WWWWWW##.../.....######...../................/................", "smile": ".....######...../...##YYYYYY##.../..#YYYYYYYYYY#../.#YY##YYYY##YY#./.#YY##YYYY##YY#./#YYYYYYYYYYYYYY#/#YYYYYYYYYYYYYY#/#YY#YYYYYYYY#YY#/.#YY#YYYYYY#YY#./.#YYY######YYY#./..#YYYYYYYYYY#../...##YYYYYY##.../.....######...../................/................/................", "warn": ".......##......./......#YY#....../......#YY#....../.....#YYYY#...../.....#Y##Y#...../....#YY##YY#..../....#YY##YY#..../...#YYY##YYY#.../...#YYY##YYY#.../..#YYYYYYYYYY#../..#YYYY##YYYY#../.#YYYYY##YYYYY#./.#YYYYYYYYYYYY#./################/................/................", "trash": "....########..../...#ssssssss#.../..############../..#SSSSSSSSSS#../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#SSSSSSSS#.../....########..../................/................/................/................", "cube": ".##############./.#GGGGGGGGGGGG#./.#GLGGgGGGLGGG#./.#GGGGGGGGGGGG#./.#GoGooGGooGoG#./.#oooooooooooo#./.#ooTTooooTToo#./.#oooooooooooo#./.#ooooooTToooo#./.#oooooooooooo#./.#ooTToooooooo#./.#oooooooooooo#./.#oooooooooooo#./.##############./................/................"};
+const CHIP_ICONS=["gear","wizard","ghost","castle","leaf"];
+function px(name,cls){const rows=(PX_ICONS[name]||"").split("/");let r="";
+  rows.forEach((row,y)=>{let x=0;while(x<16){const c=row[x];
+    if(!PX_PAL[c]){x++;continue;}
+    let w=1;while(x+w<16&&row[x+w]===c)w++;
+    r+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="1" fill="'+PX_PAL[c]+'"/>';
+    x+=w;}});
+  return '<svg class="px'+(cls?" "+cls:"")+'" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'+r+"</svg>";}
+document.querySelectorAll("[data-px]").forEach(el=>{el.innerHTML=px(el.dataset.px);});
 // Traduz as palavras do prompt (pt) para termos/categorias do Modrinth (en)
 const MAP = [
   [/tecnologia|m[áa]quina|automa|f[áa]brica|industrial|energia/i, ["technology","automation","machines"]],
@@ -416,9 +443,9 @@ function scorePack(h,wantTerms,rawWords){
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":n}
 const L10N={
-pt:{dl:"Download oficial",vid:"▶ Vídeos",downloads:"downloads",versions:"versões",ram:"RAM est.",updated:"atualizado em",quests:"📜 Com missões",kitchen:"🍲 Livre / kitchen sink",server:"🖥️ Bom pra servidor",semantic:"🧠 Índice semântico",onCf:"no CurseForge",fav:"Favoritar",unfav:"Remover dos favoritos",empty:"Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader.",describeFirst:"Descreve primeiro o que você quer no modpack 🙂",searching:"Buscando no Modrinth...",searchError:m=>`Deu erro na busca (${m}). Confere sua internet e tenta de novo.`,modError:m=>`Erro na busca (${m}).`},
-en:{dl:"Official download",vid:"▶ Videos",downloads:"downloads",versions:"versions",ram:"Est. RAM",updated:"updated",quests:"📜 With quests",kitchen:"🍲 Freeform / kitchen sink",server:"🖥️ Server-friendly",semantic:"🧠 Semantic index",onCf:"on CurseForge",fav:"Favorite",unfav:"Remove from favorites",empty:"Nothing found with these criteria. Try loosening the version or loader.",describeFirst:"Describe what you want in your modpack first 🙂",searching:"Searching Modrinth...",searchError:m=>`Search failed (${m}). Check your internet and try again.`,modError:m=>`Search error (${m}).`},
-es:{dl:"Descarga oficial",vid:"▶ Videos",downloads:"descargas",versions:"versiones",ram:"RAM est.",updated:"actualizado el",quests:"📜 Con misiones",kitchen:"🍲 Libre / kitchen sink",server:"🖥️ Bueno para servidor",semantic:"🧠 Índice semántico",onCf:"en CurseForge",fav:"Favorito",unfav:"Quitar de favoritos",empty:"Nada encontrado con estos criterios. Prueba aflojar la versión o el loader.",describeFirst:"Describe primero lo que quieres en tu modpack 🙂",searchError:m=>`Error en la búsqueda (${m}). Revisa tu internet e inténtalo de nuevo.`,modError:m=>`Error en la búsqueda (${m}).`,searching:"Buscando en Modrinth..."}};
+pt:{dl:"Download oficial",vid:"Vídeos",downloads:"downloads",versions:"versões",ram:"RAM est.",updated:"atualizado em",quests:"Com missões",kitchen:"Livre / kitchen sink",server:"Bom pra servidor",semantic:"Índice semântico",onCf:"no CurseForge",fav:"Favoritar",unfav:"Remover dos favoritos",empty:"Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader.",describeFirst:"Descreve primeiro o que você quer no modpack",searching:"Buscando no Modrinth...",searchError:m=>`Deu erro na busca (${m}). Confere sua internet e tenta de novo.`,modError:m=>`Erro na busca (${m}).`},
+en:{dl:"Official download",vid:"Videos",downloads:"downloads",versions:"versions",ram:"Est. RAM",updated:"updated",quests:"With quests",kitchen:"Freeform / kitchen sink",server:"Server-friendly",semantic:"Semantic index",onCf:"on CurseForge",fav:"Favorite",unfav:"Remove from favorites",empty:"Nothing found with these criteria. Try loosening the version or loader.",describeFirst:"Describe what you want in your modpack first",searching:"Searching Modrinth...",searchError:m=>`Search failed (${m}). Check your internet and try again.`,modError:m=>`Search error (${m}).`},
+es:{dl:"Descarga oficial",vid:"Videos",downloads:"descargas",versions:"versiones",ram:"RAM est.",updated:"actualizado el",quests:"Con misiones",kitchen:"Libre / kitchen sink",server:"Bueno para servidor",semantic:"Índice semántico",onCf:"en CurseForge",fav:"Favorito",unfav:"Quitar de favoritos",empty:"Nada encontrado con estos criterios. Prueba aflojar la versión o el loader.",describeFirst:"Describe primero lo que quieres en tu modpack",searchError:m=>`Error en la búsqueda (${m}). Revisa tu internet e inténtalo de nuevo.`,modError:m=>`Error en la búsqueda (${m}).`,searching:"Buscando en Modrinth..."}};
 function lang(){const l=localStorage.getItem("mf-lang");return L10N[l]?l:"pt";}
 function T(){return L10N[lang()];}
 // Estimativa de RAM (faixa) a partir de sinais reais: pack pesado conhecido,
@@ -443,10 +470,10 @@ function badges(p){
   const cats=(p.categories||[]).concat(p.display_categories||[]).concat(p.tags||[]);
   const hay=normTxt(p.title+" "+(p.description||"")+" "+cats.join(" "));
   const out=[];
-  if(cats.includes("quests")||/\bquests?\b|questing|missoes|misiones|ftb quests/.test(hay)) out.push(`<span class="badge quests">${T().quests}</span>`);
-  else if(cats.includes("kitchen-sink")||/kitchen.?sink/.test(hay)) out.push(`<span class="badge kitchen">${T().kitchen}</span>`);
-  if(cats.includes("multiplayer")||/multiplayer|server[- ]friendly|bom pra servidor|play with friends|jogar com amigos|co-?op\b/.test(hay)) out.push(`<span class="badge server">${T().server}</span>`);
-  if(p._semantic) out.push(`<span class="badge semantic">${T().semantic}</span>`);
+  if(cats.includes("quests")||/\bquests?\b|questing|missoes|misiones|ftb quests/.test(hay)) out.push(`<span class="badge quests">${px("scroll")}${T().quests}</span>`);
+  else if(cats.includes("kitchen-sink")||/kitchen.?sink/.test(hay)) out.push(`<span class="badge kitchen">${px("pot")}${T().kitchen}</span>`);
+  if(cats.includes("multiplayer")||/multiplayer|server[- ]friendly|bom pra servidor|play with friends|jogar com amigos|co-?op\b/.test(hay)) out.push(`<span class="badge server">${px("server")}${T().server}</span>`);
+  if(p._semantic) out.push(`<span class="badge semantic">${px("brain")}${T().semantic}</span>`);
   return out.length?`<div class="badges">${out.join("")}</div>`:"";
 }
 const CARD_REGISTRY=new Map();
@@ -460,15 +487,15 @@ function card(p, type){
   const ram=type==="modpack"?estimateRam(p):null;
   const upd=p.date_modified?new Date(p.date_modified).toLocaleDateString(lang()==="pt"?"pt-BR":lang()==="es"?"es-ES":"en-US"):"";
   const meta=[p._cfDownloads&&p.downloads&&!p._dlSource
-    ?`⬇️ ${fmt(p.downloads)} ${T().downloads} (Modrinth) · ${fmt(p._cfDownloads)} ${T().onCf}`
-    :`⬇️ ${fmt(p.downloads)} ${T().downloads}${p._dlSource?` (${p._dlSource})`:""}`];
-  if(vers) meta.push(`${T().versions}: ${esc(vers)}`);
-  if(ram) meta.push(`💾 ${T().ram}: ~${ram[0]}–${ram[1]} GB`);
-  if(upd) meta.push(`🗓️ ${T().updated} ${upd}`);
+    ?`${px("download")} ${fmt(p.downloads)} ${T().downloads} (Modrinth) · ${fmt(p._cfDownloads)} ${T().onCf}`
+    :`${px("download")} ${fmt(p.downloads)} ${T().downloads}${p._dlSource?` (${p._dlSource})`:""}`];
+  if(vers) meta.push(`${px("cube")} ${T().versions}: ${esc(vers)}`);
+  if(ram) meta.push(`${px("chip")} ${T().ram}: ~${ram[0]}–${ram[1]} GB`);
+  if(upd) meta.push(`${px("calendar")} ${T().updated} ${upd}`);
   return `<div class="card">
     <div class="cardtop">
     ${p.icon_url?`<img class="icon" src="${p.icon_url}" alt="" onerror="this.outerHTML='<div class=avatar>${esc(p.title[0])}</div>'">`:`<div class="avatar">${esc(p.title[0])}</div>`}
-    <button class="favbtn${fav?" on":""}" data-fav="${esc(String(p.project_id))}" title="${fav?T().unfav:T().fav}" aria-label="${fav?T().unfav:T().fav}">${fav?"♥":"♡"}</button>
+    <button class="favbtn${fav?" on":""}" data-fav="${esc(String(p.project_id))}" title="${fav?T().unfav:T().fav}" aria-label="${fav?T().unfav:T().fav}">${fav?px("heart"):px("heart-o")}</button>
     </div>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.description)}</p>
@@ -476,14 +503,14 @@ function card(p, type){
     <div class="tags">${cats}</div>
     <div class="meta">${meta.join(" · ")}</div>
     <div class="links">
-      <a class="btn" href="${p._cf||`https://modrinth.com/${type}/${p.slug}`}" target="_blank" rel="noopener">${T().dl}</a>
-      <a class="btn ghost" href="${yt}" target="_blank" rel="noopener">${T().vid}</a>
+      <a class="btn" href="${p._cf||`https://modrinth.com/${type}/${p.slug}`}" target="_blank" rel="noopener">${px("download")}${T().dl}</a>
+      <a class="btn ghost" href="${yt}" target="_blank" rel="noopener">${px("play")}${T().vid}</a>
     </div>
   </div>`;
 }
-function section(title, hits, type){
-  if(!hits.length) return `<h2>${title}</h2><p class="note">${T().empty}</p>`;
-  return `<h2>${title}</h2><div class="grid">${hits.map(h=>card(h,type)).join("")}</div>`;
+function section(title, hits, type, icon){
+  if(!hits.length) return `<h2>${icon?px(icon):""}${title}</h2><p class="note">${T().empty}</p>`;
+  return `<h2>${icon?px(icon):""}${title}</h2><div class="grid">${hits.map(h=>card(h,type)).join("")}</div>`;
 }
 const $=id=>document.getElementById(id);
 // ---- estado p/ ordenar sem nova busca ----
@@ -491,6 +518,7 @@ let lastResults=null, lastModResults=null, lastModError=null, statusState=null;
 function renderStatus(){const el=$("status"); if(!el) return;
   if(!statusState){el.textContent="";return;}
   if(statusState.key==="error") el.innerHTML=`<span class="err">${T().searchError(esc(statusState.msg))}</span>`;
+  else if(statusState.key==="describeFirst") el.innerHTML=esc(T().describeFirst)+" "+px("smile");
   else el.textContent=T()[statusState.key]||"";}
 function setStatus(key,msg){statusState=key?{key,msg}:null;renderStatus();}
 function sortHits(hits){
@@ -501,22 +529,22 @@ function sortHits(hits){
   else arr.sort((a,b)=>(b._score||0)-(a._score||0));
   return arr;
 }
-const SECT={pt:{packs:"🎒 Modpacks que combinam com você",mods:"🧩 Mods na mesma vibe (sugestões pra adicionar)",shaders:"✨ Shaders recomendados",found:"Mods encontrados",filtered:d=>`🚫 Filtramos resultados com: <b>${d}</b>. Se o modpack escolhido ainda tiver um mod desses, abra a pasta <code>mods</code> da instância, apague o arquivo <code>.jar</code> dele e teste abrir o jogo — se crashar, algum outro mod dependia dele; restaure o arquivo.`},
-en:{packs:"🎒 Modpacks that match you",mods:"🧩 Mods in the same vibe (suggestions to add)",shaders:"✨ Recommended shaders",found:"Mods found",filtered:d=>`🚫 We filtered out results with: <b>${d}</b>. If your chosen modpack still has one of those mods, open the instance <code>mods</code> folder, delete its <code>.jar</code> file and test launching the game — if it crashes, another mod depended on it; restore the file.`},
-es:{packs:"🎒 Modpacks que combinan contigo",mods:"🧩 Mods en el mismo estilo (sugerencias para agregar)",shaders:"✨ Shaders recomendados",found:"Mods encontrados",filtered:d=>`🚫 Filtramos resultados con: <b>${d}</b>. Si el modpack elegido aún tiene uno de esos mods, abre la carpeta <code>mods</code> de la instancia, borra su archivo <code>.jar</code> y prueba abrir el juego — si crashea, otro mod dependía de él; restaura el archivo.`}};
+const SECT={pt:{packs:"Modpacks que combinam com você",mods:"Mods na mesma vibe (sugestões pra adicionar)",shaders:"Shaders recomendados",found:"Mods encontrados",filtered:d=>`Filtramos resultados com: <b>${d}</b>. Se o modpack escolhido ainda tiver um mod desses, abra a pasta <code>mods</code> da instância, apague o arquivo <code>.jar</code> dele e teste abrir o jogo — se crashar, algum outro mod dependia dele; restaure o arquivo.`},
+en:{packs:"Modpacks that match you",mods:"Mods in the same vibe (suggestions to add)",shaders:"Recommended shaders",found:"Mods found",filtered:d=>`We filtered out results with: <b>${d}</b>. If your chosen modpack still has one of those mods, open the instance <code>mods</code> folder, delete its <code>.jar</code> file and test launching the game — if it crashes, another mod depended on it; restore the file.`},
+es:{packs:"Modpacks que combinan contigo",mods:"Mods en el mismo estilo (sugerencias para agregar)",shaders:"Shaders recomendados",found:"Mods encontrados",filtered:d=>`Filtramos resultados con: <b>${d}</b>. Si el modpack elegido aún tiene uno de esos mods, abre la carpeta <code>mods</code> de la instancia, borra su archivo <code>.jar</code> y prueba abrir el juego — si crashea, otro mod dependía de él; restaura el archivo.`}};
 function renderResults(){
   if(!lastResults) return;
   const t=SECT[lang()];
-  let html=section(t.packs,sortHits(lastResults.packs).slice(0,6),"modpack");
-  if(lastResults.dont) html+=`<p class="note" style="margin-top:10px">${t.filtered(esc(lastResults.dont))}</p>`;
-  html+=section(t.mods,sortHits(lastResults.mods).slice(0,6),"mod");
-  html+=section(t.shaders,sortHits(lastResults.shaders).slice(0,4),"shader");
+  let html=section(t.packs,sortHits(lastResults.packs).slice(0,6),"modpack","backpack");
+  if(lastResults.dont) html+=`<p class="note" style="margin-top:10px">${px("ban")} ${t.filtered(esc(lastResults.dont))}</p>`;
+  html+=section(t.mods,sortHits(lastResults.mods).slice(0,6),"mod","puzzle");
+  html+=section(t.shaders,sortHits(lastResults.shaders).slice(0,4),"shader","sparkles");
   $("results").innerHTML=html;
 }
 function renderModResults(){
   if(lastModError){$("modresults").innerHTML=`<p class="err">${T().modError(esc(lastModError))}</p>`;return;}
   if(!lastModResults) return;
-  $("modresults").innerHTML=section(SECT[lang()].found,sortHits(lastModResults).slice(0,6),"mod");
+  $("modresults").innerHTML=section(SECT[lang()].found,sortHits(lastModResults).slice(0,6),"mod","search");
 }
 // ---- favoritos + historico (localStorage, sem conta) ----
 function loadJSON(k,fb){try{return JSON.parse(localStorage.getItem(k))||fb;}catch(e){return fb;}}
@@ -545,16 +573,16 @@ function pushHistory(item){
   let hist=loadJSON("mf-history",[]).filter(x=>x.want!==item.want||x.dont!==item.dont);
   hist.unshift(item); localStorage.setItem("mf-history",JSON.stringify(hist.slice(0,12)));
 }
-const SAVED_T={pt:{title:"⭐ Favoritos e histórico",favs:"♥ Seus favoritos",hist:"🕘 Buscas recentes (clique pra repetir)",clearHist:"Limpar histórico",clearFavs:"Limpar favoritos"},
-en:{title:"⭐ Favorites and history",favs:"♥ Your favorites",hist:"🕘 Recent searches (click to repeat)",clearHist:"Clear history",clearFavs:"Clear favorites"},
-es:{title:"⭐ Favoritos e historial",favs:"♥ Tus favoritos",hist:"🕘 Búsquedas recientes (clic para repetir)",clearHist:"Limpiar historial",clearFavs:"Limpiar favoritos"}};
+const SAVED_T={pt:{title:"Favoritos e histórico",favs:"Seus favoritos",hist:"Buscas recentes (clique pra repetir)",clearHist:"Limpar histórico",clearFavs:"Limpar favoritos"},
+en:{title:"Favorites and history",favs:"Your favorites",hist:"Recent searches (click to repeat)",clearHist:"Clear history",clearFavs:"Clear favorites"},
+es:{title:"Favoritos e historial",favs:"Tus favoritos",hist:"Búsquedas recientes (clic para repetir)",clearHist:"Limpiar historial",clearFavs:"Limpiar favoritos"}};
 function renderSaved(){
   const favs=getFavs(), hist=loadJSON("mf-history",[]), t=SAVED_T[lang()];
   const box=$("savedBox"); if(!box) return;
   box.hidden=!favs.length&&!hist.length;
-  $("h-saved").textContent=t.title;
-  $("favArea").innerHTML=favs.length?`<p class="note"><b>${t.favs}</b></p><div class="grid">${favs.map(f=>card(f.p,f.type)).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearFavs">${t.clearFavs}</button></div>`:"";
-  $("histArea").innerHTML=hist.length?`<p class="note" style="margin-top:18px"><b>${t.hist}</b></p><div class="chips">${hist.map((x,i)=>`<button class="chip" data-hist="${i}">${esc(x.want.slice(0,60))}</button>`).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearHist">${t.clearHist}</button></div>`:"";
+  $("h-saved").innerHTML=px("star")+t.title;
+  $("favArea").innerHTML=favs.length?`<p class="note"><b>${px("heart")} ${t.favs}</b></p><div class="grid">${favs.map(f=>card(f.p,f.type)).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearFavs">${px("trash")}${t.clearFavs}</button></div>`:"";
+  $("histArea").innerHTML=hist.length?`<p class="note" style="margin-top:18px"><b>${px("clock")} ${t.hist}</b></p><div class="chips">${hist.map((x,i)=>`<button class="chip" data-hist="${i}">${esc(x.want.slice(0,60))}</button>`).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearHist">${px("trash")}${t.clearHist}</button></div>`:"";
 }
 // ---- autocomplete: so sugere o que a busca sabe responder ----
 const SUGGEST={
@@ -578,7 +606,7 @@ function setupSuggest(inputId,listId,base){
       return n.includes(q)||n.split(/[^a-z0-9]+/).some(w=>w.startsWith(last)||(last.length>=5&&lev(last,w)<=1));
     }).slice(0,6);
     if(!hits.length){hide();return;}
-    list.innerHTML=hits.map(h=>`<li>${esc(h)}</li>`).join("");
+    list.innerHTML=hits.map(h=>`<li>${px("search","sm")}<span>${esc(h)}</span></li>`).join("");
     list.hidden=false;
     list.querySelectorAll("li").forEach(li=>li.onclick=()=>{input.value=li.textContent;hide();input.focus();});
   });
@@ -784,33 +812,33 @@ const I18N={
 pt:{sub:'Descreva o modpack dos seus sonhos e o que você <b>não</b> quer nele. A gente busca modpacks, mods e shaders reais no Modrinth e devolve os que combinam com a sua vibe — com link oficial de download.',
 want:"O que você quer no modpack?",wantPh:"Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito",
 dont:"O que você NÃO quer? (opcional)",dontPh:"Ex.: sem pesca, sem terror, nada de magia",
-version:"Versão do Minecraft",loader:"Loader",pc:"Seu PC",go:"🔍 Achar meu modpack",sort:"Ordenar por",sortRel:"Relevância",sortDl:"Mais downloads",sortNew:"Atualizado recentemente",
+version:"Versão do Minecraft",loader:"Loader",pc:"Seu PC",go:"Achar meu modpack",sort:"Ordenar por",sortRel:"Relevância",sortDl:"Mais downloads",sortNew:"Atualizado recentemente",
 hmod:"Procurar um mod específico",nmod:"Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.",
-lmodq:"Que mod você procura?",modqPh:"Ex.: mochila, minimapa, armas, voar, barcos melhores",gomod:"Procurar mod",title:"Modpack Finder — ache o modpack perfeito pra você",themeDark:"🌙 Escuro",themeLight:"☀️ Claro",
-chips:[["⚙️ Tecnologia","tecnologia e automação de máquinas, bem completo"],["🧙 Magia e aventura","magia, exploração e aventura com dungeons"],["👻 Terror","terror e sobrevivência difícil, monstros assustadores"],["🏰 Construção","construção e decoração, visual bonito e relaxante"],["🍃 Leve / vanilla+","leve e otimizado, vanilla melhorado, qualidade de vida"]],
+lmodq:"Que mod você procura?",modqPh:"Ex.: mochila, minimapa, armas, voar, barcos melhores",gomod:"Procurar mod",title:"Modpack Finder — ache o modpack perfeito pra você",themeDark:"Escuro",themeLight:"Claro",
+chips:[["Tecnologia","tecnologia e automação de máquinas, bem completo"],["Magia e aventura","magia, exploração e aventura com dungeons"],["Terror","terror e sobrevivência difícil, monstros assustadores"],["Construção","construção e decoração, visual bonito e relaxante"],["Leve / vanilla+","leve e otimizado, vanilla melhorado, qualidade de vida"]],
 anyVersion:"Qualquer uma",anyLoader:"Tanto faz",pcNormal:"Normal",pcLight:"Fraco (quero leve)",pcHeavy:"Forte (pode pesar)",
 foot:'Protótipo — dados e downloads oficiais via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de remover um mod de um modpack, confira se outro mod depende dele: apagar um mod necessário faz o jogo crashar na abertura.',
-createdBy:"Criado por",warn:"⚠️ Não achou nada? Tenta procurar em inglês (ex.: swords, backpack, minimap) — a maioria dos mods tem nome e descrição em inglês."},
+createdBy:"Criado por",warn:"Não achou nada? Tenta procurar em inglês (ex.: swords, backpack, minimap) — a maioria dos mods tem nome e descrição em inglês."},
 en:{sub:'Describe the modpack of your dreams and what you <b>don\'t</b> want in it. We search real modpacks, mods and shaders on Modrinth and return the ones that match your vibe — with official download links.',
 want:"What do you want in your modpack?",wantPh:"E.g.: I want technology and exploration, machine automation, dungeons to explore and beautiful visuals",
 dont:"What do you NOT want? (optional)",dontPh:"E.g.: no fishing, no horror, no magic",
-version:"Minecraft version",loader:"Loader",pc:"Your PC",go:"🔍 Find my modpack",sort:"Sort by",sortRel:"Relevance",sortDl:"Most downloads",sortNew:"Recently updated",
+version:"Minecraft version",loader:"Loader",pc:"Your PC",go:"Find my modpack",sort:"Sort by",sortRel:"Relevance",sortDl:"Most downloads",sortNew:"Recently updated",
 hmod:"Search for a specific mod",nmod:"Looking for a specific kind of mod? Describe it here and we will search.",
-lmodq:"What mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod",title:"Modpack Finder — find the perfect modpack for you",themeDark:"🌙 Dark",themeLight:"☀️ Light",
-chips:[["⚙️ Technology","technology and machine automation, really complete"],["🧙 Magic and adventure","magic, exploration and adventure with dungeons"],["👻 Horror","horror and hard survival, scary monsters"],["🏰 Building","building and decoration, beautiful and relaxing visuals"],["🍃 Light / vanilla+","lightweight, optimization, improved vanilla, quality of life"]],
+lmodq:"What mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod",title:"Modpack Finder — find the perfect modpack for you",themeDark:"Dark",themeLight:"Light",
+chips:[["Technology","technology and machine automation, really complete"],["Magic and adventure","magic, exploration and adventure with dungeons"],["Horror","horror and hard survival, scary monsters"],["Building","building and decoration, beautiful and relaxing visuals"],["Light / vanilla+","lightweight, optimization, improved vanilla, quality of life"]],
 anyVersion:"Any",anyLoader:"Any",pcNormal:"Normal",pcLight:"Weak (keep it light)",pcHeavy:"Strong (can be heavy)",
 foot:'Prototype — official data and downloads via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Before removing a mod from a modpack, check whether another mod depends on it: deleting a required mod makes the game crash on launch.',
-createdBy:"Created by",warn:"⚠️ Found nothing? Try searching in English (e.g. swords, backpack, minimap) — most mods are named and described in English."},
+createdBy:"Created by",warn:"Found nothing? Try searching in English (e.g. swords, backpack, minimap) — most mods are named and described in English."},
 es:{sub:'Describe el modpack de tus sueños y lo que <b>no</b> quieres en él. Buscamos modpacks, mods y shaders reales en Modrinth y devolvemos los que combinan con tu estilo, con enlace oficial de descarga.',
 want:"¿Qué quieres en tu modpack?",wantPh:"Ej.: quiero tecnología y exploración, automatización de máquinas, mazmorras para explorar y un visual bonito",
 dont:"¿Qué NO quieres? (opcional)",dontPh:"Ej.: sin pesca, sin terror, nada de magia",
-version:"Versión de Minecraft",loader:"Loader",pc:"Tu PC",go:"🔍 Encontrar mi modpack",sort:"Ordenar por",sortRel:"Relevancia",sortDl:"Más descargas",sortNew:"Actualizado recientemente",
+version:"Versión de Minecraft",loader:"Loader",pc:"Tu PC",go:"Encontrar mi modpack",sort:"Ordenar por",sortRel:"Relevancia",sortDl:"Más descargas",sortNew:"Actualizado recientemente",
 hmod:"Buscar un mod específico",nmod:"¿Buscas un mod de algo específico? Descríbelo aquí y lo buscamos.",
-lmodq:"¿Qué mod buscas?",modqPh:"Ej.: mochila, minimapa, armas, volar, barcos mejores",gomod:"Buscar mod",title:"Modpack Finder — encuentra el modpack perfecto para ti",themeDark:"🌙 Oscuro",themeLight:"☀️ Claro",
-chips:[["⚙️ Tecnología","tecnología y automatización de máquinas, bien completo"],["🧙 Magia y aventura","magia, exploración y aventura con mazmorras"],["👻 Terror","terror y supervivencia difícil, con monstruos"],["🏰 Construcción","construcción y decoración, visual bonito y relajante"],["🍃 Ligero / vanilla+","ligero, optimización, vanilla mejorado, calidad de vida"]],
+lmodq:"¿Qué mod buscas?",modqPh:"Ej.: mochila, minimapa, armas, volar, barcos mejores",gomod:"Buscar mod",title:"Modpack Finder — encuentra el modpack perfecto para ti",themeDark:"Oscuro",themeLight:"Claro",
+chips:[["Tecnología","tecnología y automatización de máquinas, bien completo"],["Magia y aventura","magia, exploración y aventura con mazmorras"],["Terror","terror y supervivencia difícil, con monstruos"],["Construcción","construcción y decoración, visual bonito y relajante"],["Ligero / vanilla+","ligero, optimización, vanilla mejorado, calidad de vida"]],
 anyVersion:"Cualquiera",anyLoader:"Da igual",pcNormal:"Normal",pcLight:"Débil (lo quiero ligero)",pcHeavy:"Fuerte (puede pesar)",
 foot:'Prototipo — datos y descargas oficiales vía <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de quitar un mod de un modpack, comprueba si otro mod depende de él: borrar un mod necesario hace que el juego crashee al abrir.',
-createdBy:"Creado por",warn:"⚠️ ¿No encontraste nada? Prueba buscar en inglés (ej.: swords, backpack, minimap) — la mayoría de los mods están en inglés."}
+createdBy:"Creado por",warn:"¿No encontraste nada? Prueba buscar en inglés (ej.: swords, backpack, minimap) — la mayoría de los mods están en inglés."}
 };
 function setLang(l){
   const t=I18N[l]; if(!t) return;
@@ -823,18 +851,18 @@ function setLang(l){
   document.getElementById("l-version").textContent=t.version;
   document.getElementById("l-loader").textContent=t.loader;
   document.getElementById("l-pc").textContent=t.pc;
-  document.getElementById("go").textContent=t.go;
-  document.getElementById("h-mod").textContent=t.hmod;
+  document.getElementById("go").innerHTML=px("search")+t.go;
+  document.getElementById("h-mod").innerHTML=px("puzzle")+t.hmod;
   document.getElementById("n-mod").textContent=t.nmod;
   document.getElementById("l-modq").textContent=t.lmodq;
   document.getElementById("modq").placeholder=t.modqPh;
-  document.getElementById("gomod").textContent=t.gomod; const w=document.getElementById("warn"); if(w&&t.warn)w.textContent=t.warn;
+  document.getElementById("gomod").innerHTML=px("search")+t.gomod; const w=document.getElementById("warn"); if(w&&t.warn)w.innerHTML=px("warn")+"<span>"+t.warn+"</span>";
   if(t.sort){document.getElementById("l-sort").textContent=t.sort;
     document.getElementById("o-sort-rel").textContent=t.sortRel;
     document.getElementById("o-sort-dl").textContent=t.sortDl;
     document.getElementById("o-sort-new").textContent=t.sortNew;}
   document.title=t.title;
-  t.chips.forEach((c,i)=>{const el=document.getElementById("chip"+i); if(el){el.textContent=c[0]; el.dataset.ex=c[1];}});
+  t.chips.forEach((c,i)=>{const el=document.getElementById("chip"+i); if(el){el.innerHTML=px(CHIP_ICONS[i])+c[0]; el.dataset.ex=c[1];}});
   document.getElementById("o-version-any").textContent=t.anyVersion;
   document.getElementById("o-loader-any").textContent=t.anyLoader;
   document.getElementById("o-pc-normal").textContent=t.pcNormal;
@@ -843,7 +871,7 @@ function setLang(l){
   document.getElementById("n-foot").innerHTML=t.foot;
   document.getElementById("created-by").textContent=t.createdBy;
   const tb=document.getElementById("themeBtn");
-  if(tb) tb.textContent=document.body.classList.contains("dark")?t.themeLight:t.themeDark;
+  if(tb) tb.innerHTML=px(document.body.classList.contains("dark")?"sun":"moon")+(document.body.classList.contains("dark")?t.themeLight:t.themeDark);
   ["suggest","suggestMod"].forEach(id=>{const el=document.getElementById(id); if(el){el.hidden=true; el.innerHTML="";}});
   localStorage.setItem("mf-lang",l);
   if(typeof renderSaved==="function"){renderSaved();renderResults();renderModResults();}
@@ -851,7 +879,7 @@ function setLang(l){
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 const themeBtn=document.getElementById("themeBtn");
-function setTheme(d){document.body.classList.toggle("dark",d);const t=I18N[localStorage.getItem("mf-lang")]||I18N.pt;themeBtn.textContent=d?t.themeLight:t.themeDark;localStorage.setItem("mf-theme",d?"dark":"light");}
+function setTheme(d){document.body.classList.toggle("dark",d);const t=I18N[localStorage.getItem("mf-lang")]||I18N.pt;themeBtn.innerHTML=px(d?"sun":"moon")+(d?t.themeLight:t.themeDark);localStorage.setItem("mf-theme",d?"dark":"light");}
 themeBtn.onclick=()=>setTheme(!document.body.classList.contains("dark"));
 setTheme(localStorage.getItem("mf-theme")==="dark");
 setLang(localStorage.getItem("mf-lang")|| (navigator.language||"pt").slice(0,2));
