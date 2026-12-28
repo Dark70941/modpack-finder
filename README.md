@@ -1,6 +1,6 @@
 # Modpack Finder
 
-Site onde a pessoa descreve, em português, inglês ou espanhol e com as próprias palavras, o modpack de Minecraft que quer jogar — e também o que **não** quer nele. O site busca modpacks, mods e shaders reais na API pública do [Modrinth](https://modrinth.com), complementa com um catálogo manual dos modpacks/mods famosos do CurseForge e com um índice semântico local, e devolve os que combinam com a vibe pedida, com imagem, descrição e link oficial de download.
+Site onde a pessoa descreve, em português, inglês ou espanhol e com as próprias palavras, o modpack de Minecraft que quer jogar — e também o que **não** quer nele. O site busca modpacks, mods e shaders reais na API pública do [Modrinth](https://modrinth.com), complementa com um catálogo manual dos modpacks/mods famosos do CurseForge (54 entradas) e com um índice semântico local, e devolve os que combinam com a vibe pedida, com imagem, descrição e link oficial de download.
 
 Publicado em https://dark70941.github.io/modpack-finder/ (repo `Dark70941/modpack-finder`).
 
@@ -46,4 +46,36 @@ A integração com a API do CurseForge segue pendente de aprovação manual da c
 ## Testes de busca
 
 - 28 dez 2026 (v1): 100 prompts (50 PT, 30 EN, 20 ES) rodando o código real contra a API do Modrinth: 64/100 → correções → 100/100, 0 erros.
+- 28 dez 2026 (ranking): aceitação de terror em PT/EN/ES + typo (5 buscas, Cave Horror Project 1 em 1º nas 5), temas tecnologia/magia/skyblock/cozy/exploração com famosos no top 6, regressão temperatura/vida real (RLCraft em 1º), super-herói, pokemon/pokemom, demon slayer, exclusão sem pesca e filtros versão/loader/PC fraco — rodando o JS real contra a API viva.
 - 28 dez 2026 (v2): 17 buscas reais executando o JS do site contra a API viva — prompt de temperatura/vida real/progressão difícil, super-herói, demon slayer, pokemon, terror, cozy, tecnologia, exclusão (sem pesca), typos (pokemom/terrrror/maggia), EN, ES, filtros de versão/loader/PC fraco — **17/17 com modpacks, 0 erros**, com RAM/data/selos presentes nos cards. As 3 ordenações foram conferidas sobre a mesma busca (sem nova chamada). Favoritos/histórico conferidos com reload em navegador headless, claro e escuro, desktop e mobile, sem overflow horizontal.
+
+## Ranking por popularidade (correção de 28 dez 2026)
+
+Buscando "terror", a v2 devolvia packs obscuros do Modrinth e não trazia o Cave Horror Project 1 (6,3M de downloads no CurseForge, ~2,0M no Modrinth). A causa: a busca nunca consultava o termo traduzido sozinho ("horror") — só o texto cru em português ("terror", que no Modrinth só acha packs obscuros) e a frase combinada ("horror scary monsters", que retorna quase nada) — e o peso dos downloads no score era fraco demais.
+
+Correções:
+
+- Cada termo traduzido é consultado **sozinho, ordenado por downloads** (`index=downloads`, limite 20), em paralelo com o texto cru e a frase combinada por relevância (tema nomeado tipo "demon slayer"/"naruto" continua achando pelo título).
+- Score único para todas as fontes: termos do tema que combinam + termo no título + bônus de palavra nomeada no título + `log10(downloads) × 10`. O índice semântico complementa com peso menor e não empurra pack obscuro acima de famoso do mesmo tema.
+- Catálogo manual famoso entra pelo mesmo score (com bônus de curadoria quando os downloads ainda não foram coletados), mas só quando o **tema principal** do pack combina com o pedido — famoso de outro tema não entra (Cave Horror não aparece em busca de magia).
+- Pack que existe nas duas plataformas (ex.: Cave Horror Project 1) vira **um card só**: downloads de cada fonte são mostrados rotulados ("2.0M downloads (Modrinth) · 6.3M no CurseForge"), nunca somados; o ranking usa o maior dos dois.
+
+Resultado no teste de aceitação (sem filtros): "terror", "quero um modpack de terror", "horror", "miedo/terror" e o typo "terrrror" trazem **Cave Horror Project 1 em 1º**, seguido de DREAD, Fear Nightfall, Cave Horror Project 2, From the Fog Reimagined e the horrors in the fog.
+
+### Catálogo manual expandido (terror)
+
+Entradas novas/atualizadas com dados verificados em fonte pública em **28 dez 2026** (downloads são retrato dessa data e envelhecem):
+
+| Pack | Downloads (CurseForge) | Atualizado | Loader/versão |
+|---|---|---|---|
+| Cave Horror Project 1 | 6,3M | 22 dez 2026 | Forge 1.20.1 |
+| Fear Nightfall: Remains of Chaos | 2,9M | 20 dez 2026 | Forge 1.20.1 |
+| DREAD - A Horror Survival Pack | 2,6M | 8 nov 2026 | Forge 1.19.2 |
+| From the Fog Reimagined | 783,7 mil | 11 nov 2026 | Forge 1.20.1 |
+| Cave Horror Project 2 | 318,5 mil | 15 jun 2026 | Forge 1.19.2 |
+
+Fontes: páginas/listagens públicas do CurseForge de cada projeto (Cave Horror Project 1 conferido também no print do próprio usuário) e listagem pública de downloads do DREAD. As demais entradas do catálogo seguem sem downloads/data coletados (mostram 0/sem data, nunca número inventado).
+
+### Limitação honesta: CurseForge inteiro não dá (ainda)
+
+Não há como puxar **todos** os modpacks/mods do CurseForge automaticamente sem a API oficial com chave aprovada — a chave do dono do projeto segue retornando 403 aguardando aprovação manual do CurseForge. Raspar o site (scraping) não é um caminho que vamos usar. A ponte atual é: Modrinth ao vivo (onde muitos famosos também estão, inclusive o Cave Horror) + catálogo manual curado dos famosos do CurseForge com link oficial. Quando a API for aprovada, a integração entra e o catálogo manual pode ser aposentado aos poucos.
