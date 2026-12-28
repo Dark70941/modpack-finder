@@ -271,7 +271,9 @@ $("go").onclick=async()=>{
     const facets=[];
     if($("version").value) facets.push([`versions:${$("version").value}`]);
     if($("loader").value) facets.push([`categories:${$("loader").value}`]);
-    const queries=[...new Set([wantTerms.slice(0,4).join(" "), wantTerms.join(" "), wantTerms.slice(-3).join(" ")].filter(Boolean))];
+    const stop=new Set("queria quero um uma modpack de do da dos das com que tenha seja para pra e o a os as meu minha algo estilo tipo bem muito mais sem".split(" "));
+    const rawWords=want.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
+    const queries=[...new Set([rawWords.join(" "), wantTerms.slice(0,4).join(" "), wantTerms.join(" "), rawWords.slice(-2).join(" ")].filter(Boolean))];
     let packs=[];
     const seen=new Set();
     for(const q of queries.length?queries:[want]){
@@ -328,7 +330,7 @@ $("go").onclick=async()=>{
     }
     packs=packs.slice(0,6);
     const [mods, shaders]=await Promise.all([
-      search(wantTerms.slice(0,3).join(" ")||want,"mod",facets,6),
+      search(rawWords.join(" ")||wantTerms.slice(0,3).join(" ")||want,"mod",facets,6),
       search($("pc").value==="light"?"lightweight performance shader":"realistic shader","shader",[],4),
     ]);
     let html=section("🎒 Modpacks que combinam com você",packs,"modpack");
