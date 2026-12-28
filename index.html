@@ -230,6 +230,16 @@ MAP.push(
   [/medieval|castelo|castle/i,["medieval","rpg"]],
   [/cozy|aconchegante|acogedor/i,["cozy","farming","building"]],
   [/chef|boss|jefe/i,["bosses","dungeons"]],
+  [/super\s?her[óo]i|superhero|her[óo]i/i,["superhero","superheroes"]],
+  [/anime|manga|mang[áa]/i,["anime"]],
+  [/pok[ée]mon|cobblemon|pixelmon/i,["pokemon","cobblemon"]],
+  [/dinossauro|dinosaur|jurassic/i,["dinosaurs","jurassic"]],
+  [/pirata|pirate/i,["pirate","ocean"]],
+  [/velho oeste|faroeste|western|cowboy/i,["western","cowboy"]],
+  [/cidade|urbano|city/i,["city","urban"]],
+  [/carro|corrida|racing|cars/i,["cars","racing","vehicles"]],
+  [/arma de fogo|tiro|guns|shooter/i,["guns","shooter"]],
+  [/vampiro|vampire|lobisomem|werewolf/i,["vampire","werewolf"]],
 );
 function terms(text){
   const out=new Set();
@@ -356,7 +366,17 @@ $("go").onclick=async()=>{
     packs=packs.slice(0,6);
     const [mods, shaders]=await Promise.all([
       search(rawWords.join(" ")||wantTerms.slice(0,3).join(" ")||want,"mod",facets,6),
-      search($("pc").value==="light"?"lightweight performance shader":"realistic shader","shader",[],4),
+      (async()=>{
+        const theme=/terror|horror|assustador|zumbi|zombie/i.test(want)?"dark horror shader":
+          /magia|magic|fantasia|fantasy|medieval|rpg/i.test(want)?"fantasy shader":
+          /anime|fofo|cozy|aconchegante|bonito/i.test(want)?"cute pastel shader":
+          /realista|realistic|vida real/i.test(want)?"realistic shader":
+          /vanilla|leve|otimiza/i.test(want)?"vanilla like shader":"shader";
+        const pcQ=$("pc").value==="light"?"lightweight performance ":"";
+        let sh=await search(pcQ+theme,"shader",[],6);
+        if(sh.length<4) sh=sh.concat(await search(theme,"shader",[],6));
+        const seenS=new Set(); return sh.filter(x=>!seenS.has(x.project_id)&&seenS.add(x.project_id)).slice(0,4);
+      })(),
     ]);
     let html=section("🎒 Modpacks que combinam com você",packs,"modpack");
     if(dont) html+=`<p class="note" style="margin-top:10px">🚫 Filtramos resultados com: <b>${esc(dont)}</b>. Se o modpack escolhido ainda tiver um mod desses, abra a pasta <code>mods</code> da instância, apague o arquivo <code>.jar</code> dele e teste abrir o jogo — se crashar, algum outro mod dependia dele; restaure o arquivo.</p>`;
