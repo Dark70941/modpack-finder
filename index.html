@@ -112,6 +112,39 @@ body.dark .favbtn.on{background:#ff8fc0;color:#241436}
 body.dark .suggest{background:#2b2144;color:#f3eaff;border-color:#0d0918;box-shadow:6px 6px 0 #0d0918}
 body.dark .suggest li{border-color:#0d0918}
 body.dark .suggest li:hover,body.dark .suggest li.sel{background:#9be15d;color:#17300a}
+
+/* paleta clara suave (feedback 28 dez 2026: branco agressivo demais) — so modo claro, escuro intocado */
+body:not(.dark){background-color:#e9dcbf;background-image:linear-gradient(rgba(101,72,38,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(101,72,38,.12) 1px,transparent 1px)}
+body:not(.dark) header,body:not(.dark) .box{background:#f6ead2}
+body:not(.dark) .box:nth-of-type(2){background:#f2c9d8}
+body:not(.dark) textarea,body:not(.dark) input,body:not(.dark) select{background:#fff3da}
+body:not(.dark) textarea::placeholder,body:not(.dark) input::placeholder{color:#6f6152;opacity:1}
+body:not(.dark) .card{background:#f7ecd4}
+body:not(.dark) .card:nth-child(3n+2){background:#f2ddab}
+body:not(.dark) .card:nth-child(3n){background:#c9dcf0}
+body:not(.dark) .tag{background:#fbf0da}
+body:not(.dark) .btn.ghost,body:not(.dark) .smallbtn,body:not(.dark) .favbtn{background:#f3e5cb}
+body:not(.dark) .favbtn.on{background:#ff9ec4}
+body:not(.dark) .suggest{background:#fbf0da}
+body:not(.dark) .suggest li:hover,body:not(.dark) .suggest li.sel{background:#9fe870}
+body:not(.dark) .chip,body:not(.dark) .big,body:not(.dark) .links .btn:first-child,body:not(.dark) h1 span{background:#9fe870}
+body:not(.dark) .big:hover{background:#86dc5c}
+body:not(.dark) .chip:nth-child(2){background:#ff9ec4}
+body:not(.dark) .chip:nth-child(3){background:#b39dff}
+body:not(.dark) .chip:nth-child(4){background:#ffd166}
+body:not(.dark) .chip:nth-child(5){background:#8fd8f2}
+body:not(.dark) .avatar{background:#ff9ec4}
+body:not(.dark) .card:nth-child(3n+2) .avatar{background:#9fe870}
+body:not(.dark) .card:nth-child(3n) .avatar{background:#b39dff}
+body:not(.dark) .badge.quests{background:#ffd166}
+body:not(.dark) .badge.kitchen{background:#b39dff}
+body:not(.dark) .badge.server{background:#8fd8f2}
+body:not(.dark) .badge.semantic{background:#ff9ec4}
+body:not(.dark) #warn{background:#ffd166!important}
+body:not(.dark) .sub,body:not(.dark) .card p,body:not(.dark) .note{color:#3d332a}
+body:not(.dark) .meta{color:#5a4b3a}
+body:not(.dark) footer{color:#4a3f33}
+body:not(.dark) #themeBtn{color:#f6ead2}
 </style>
 </head>
 <body>
