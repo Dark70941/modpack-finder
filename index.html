@@ -129,11 +129,11 @@ body.dark .suggest li:hover,body.dark .suggest li.sel{background:#9be15d;color:#
     <label for="want" id="l-want">O que você quer no modpack?</label>
     <div class="suggest-wrap"><textarea id="want" autocomplete="off" placeholder="Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito"></textarea><ul id="suggest" class="suggest" hidden></ul></div>
     <div class="chips">
-      <button class="chip" data-ex="tecnologia e automação de máquinas, bem completo">⚙️ Tecnologia</button>
-      <button class="chip" data-ex="magia, exploração e aventura com dungeons">🧙 Magia e aventura</button>
-      <button class="chip" data-ex="terror e sobrevivência difícil, monstros assustadores">👻 Terror</button>
-      <button class="chip" data-ex="construção e decoração, visual bonito e relaxante">🏰 Construção</button>
-      <button class="chip" data-ex="leve e otimizado, vanilla melhorado, qualidade de vida">🍃 Leve / vanilla+</button>
+      <button class="chip" id="chip0" data-ex="tecnologia e automação de máquinas, bem completo">⚙️ Tecnologia</button>
+      <button class="chip" id="chip1" data-ex="magia, exploração e aventura com dungeons">🧙 Magia e aventura</button>
+      <button class="chip" id="chip2" data-ex="terror e sobrevivência difícil, monstros assustadores">👻 Terror</button>
+      <button class="chip" id="chip3" data-ex="construção e decoração, visual bonito e relaxante">🏰 Construção</button>
+      <button class="chip" id="chip4" data-ex="leve e otimizado, vanilla melhorado, qualidade de vida">🍃 Leve / vanilla+</button>
     </div>
     <label for="dont" id="l-dont">O que você NÃO quer? (opcional)</label>
     <input id="dont" placeholder="Ex.: sem pesca, sem terror, nada de magia">
@@ -141,14 +141,14 @@ body.dark .suggest li:hover,body.dark .suggest li.sel{background:#9be15d;color:#
       <div>
         <label for="version" id="l-version">Versão do Minecraft</label>
         <select id="version">
-          <option value="">Qualquer uma</option>
+          <option value="" id="o-version-any">Qualquer uma</option>
           <option>1.21.1</option><option>1.20.1</option><option>1.19.2</option><option>1.18.2</option><option>1.16.5</option><option>1.12.2</option>
         </select>
       </div>
       <div>
         <label for="loader" id="l-loader">Loader</label>
         <select id="loader">
-          <option value="">Tanto faz</option>
+          <option value="" id="o-loader-any">Tanto faz</option>
           <option value="fabric">Fabric</option>
           <option value="forge">Forge</option>
           <option value="neoforge">NeoForge</option>
@@ -166,9 +166,9 @@ body.dark .suggest li:hover,body.dark .suggest li.sel{background:#9be15d;color:#
       <div>
         <label for="pc" id="l-pc">Seu PC</label>
         <select id="pc">
-          <option value="">Normal</option>
-          <option value="light">Fraco (quero leve)</option>
-          <option value="heavy">Forte (pode pesar)</option>
+          <option value="" id="o-pc-normal">Normal</option>
+          <option value="light" id="o-pc-light">Fraco (quero leve)</option>
+          <option value="heavy" id="o-pc-heavy">Forte (pode pesar)</option>
         </select>
       </div>
     </div>
@@ -195,7 +195,7 @@ body.dark .suggest li:hover,body.dark .suggest li.sel{background:#9be15d;color:#
 
   <p class="note" id="n-foot">Protótipo — dados e downloads oficiais via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de remover um mod de um modpack, confira se outro mod depende dele: apagar um mod necessário faz o jogo crashar na abertura.</p>
 <footer id="creator" style="margin-top:36px;text-align:center;font-weight:700">
-    <p>Criado por <a href="https://github.com/Dark70941" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Pedro Henrique (Dark70941)</a> · <a href="https://github.com/Dark70941" target="_blank" rel="noopener">github.com/Dark70941</a></p>
+    <p><span id="created-by">Criado por</span> <a href="https://github.com/Dark70941" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Pedro Henrique (Dark70941)</a> · <a href="https://github.com/Dark70941" target="_blank" rel="noopener">github.com/Dark70941</a></p>
   </footer>
 </div>
 
@@ -383,9 +383,9 @@ function scorePack(h,wantTerms,rawWords){
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":n}
 const L10N={
-pt:{dl:"Download oficial",vid:"▶ Vídeos",downloads:"downloads",versions:"versões",ram:"RAM est.",updated:"atualizado em",quests:"📜 Com missões",kitchen:"🍲 Livre / kitchen sink",server:"🖥️ Bom pra servidor",semantic:"🧠 Índice semântico",onCf:"no CurseForge",fav:"Favoritar",unfav:"Remover dos favoritos",empty:"Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader."},
-en:{dl:"Official download",vid:"▶ Videos",downloads:"downloads",versions:"versions",ram:"Est. RAM",updated:"updated",quests:"📜 With quests",kitchen:"🍲 Freeform / kitchen sink",server:"🖥️ Server-friendly",semantic:"🧠 Semantic index",onCf:"on CurseForge",fav:"Favorite",unfav:"Remove from favorites",empty:"Nothing found with these criteria. Try loosening the version or loader."},
-es:{dl:"Descarga oficial",vid:"▶ Videos",downloads:"descargas",versions:"versiones",ram:"RAM est.",updated:"actualizado el",quests:"📜 Con misiones",kitchen:"🍲 Libre / kitchen sink",server:"🖥️ Bueno para servidor",semantic:"🧠 Índice semántico",onCf:"en CurseForge",fav:"Favorito",unfav:"Quitar de favoritos",empty:"Nada encontrado con estos criterios. Prueba aflojar la versión o el loader."}};
+pt:{dl:"Download oficial",vid:"▶ Vídeos",downloads:"downloads",versions:"versões",ram:"RAM est.",updated:"atualizado em",quests:"📜 Com missões",kitchen:"🍲 Livre / kitchen sink",server:"🖥️ Bom pra servidor",semantic:"🧠 Índice semântico",onCf:"no CurseForge",fav:"Favoritar",unfav:"Remover dos favoritos",empty:"Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader.",describeFirst:"Descreve primeiro o que você quer no modpack 🙂",searching:"Buscando no Modrinth...",searchError:m=>`Deu erro na busca (${m}). Confere sua internet e tenta de novo.`,modError:m=>`Erro na busca (${m}).`},
+en:{dl:"Official download",vid:"▶ Videos",downloads:"downloads",versions:"versions",ram:"Est. RAM",updated:"updated",quests:"📜 With quests",kitchen:"🍲 Freeform / kitchen sink",server:"🖥️ Server-friendly",semantic:"🧠 Semantic index",onCf:"on CurseForge",fav:"Favorite",unfav:"Remove from favorites",empty:"Nothing found with these criteria. Try loosening the version or loader.",describeFirst:"Describe what you want in your modpack first 🙂",searching:"Searching Modrinth...",searchError:m=>`Search failed (${m}). Check your internet and try again.`,modError:m=>`Search error (${m}).`},
+es:{dl:"Descarga oficial",vid:"▶ Videos",downloads:"descargas",versions:"versiones",ram:"RAM est.",updated:"actualizado el",quests:"📜 Con misiones",kitchen:"🍲 Libre / kitchen sink",server:"🖥️ Bueno para servidor",semantic:"🧠 Índice semántico",onCf:"en CurseForge",fav:"Favorito",unfav:"Quitar de favoritos",empty:"Nada encontrado con estos criterios. Prueba aflojar la versión o el loader.",describeFirst:"Describe primero lo que quieres en tu modpack 🙂",searchError:m=>`Error en la búsqueda (${m}). Revisa tu internet e inténtalo de nuevo.`,modError:m=>`Error en la búsqueda (${m}).`,searching:"Buscando en Modrinth..."}};
 function lang(){const l=localStorage.getItem("mf-lang");return L10N[l]?l:"pt";}
 function T(){return L10N[lang()];}
 // Estimativa de RAM (faixa) a partir de sinais reais: pack pesado conhecido,
@@ -454,7 +454,12 @@ function section(title, hits, type){
 }
 const $=id=>document.getElementById(id);
 // ---- estado p/ ordenar sem nova busca ----
-let lastResults=null, lastModResults=null;
+let lastResults=null, lastModResults=null, lastModError=null, statusState=null;
+function renderStatus(){const el=$("status"); if(!el) return;
+  if(!statusState){el.textContent="";return;}
+  if(statusState.key==="error") el.innerHTML=`<span class="err">${T().searchError(esc(statusState.msg))}</span>`;
+  else el.textContent=T()[statusState.key]||"";}
+function setStatus(key,msg){statusState=key?{key,msg}:null;renderStatus();}
 function sortHits(hits){
   const mode=$("sort")?$("sort").value:"relevance";
   const arr=[...hits];
@@ -476,6 +481,7 @@ function renderResults(){
   $("results").innerHTML=html;
 }
 function renderModResults(){
+  if(lastModError){$("modresults").innerHTML=`<p class="err">${T().modError(esc(lastModError))}</p>`;return;}
   if(!lastModResults) return;
   $("modresults").innerHTML=section(SECT[lang()].found,sortHits(lastModResults).slice(0,6),"mod");
 }
@@ -592,8 +598,8 @@ renderSaved();
 $("go").onclick=async()=>{
   const want=$("want").value.trim(), dont=$("dont").value.trim();
   const status=$("status"), res=$("results");
-  if(!want){status.textContent="Descreve primeiro o que você quer no modpack 🙂";return;}
-  $("go").disabled=true; status.textContent="Buscando no Modrinth..."; res.innerHTML="";
+  if(!want){setStatus("describeFirst");return;}
+  $("go").disabled=true; setStatus("searching"); res.innerHTML="";
   try{
     const wantTerms=terms(want), dontTerms=terms(dont);
     const facets=[];
@@ -719,9 +725,9 @@ $("go").onclick=async()=>{
     pushHistory({want,dont,version:$("version").value,loader:$("loader").value,pc:$("pc").value});
     renderSaved();
     renderResults();
-    status.textContent="";
+    setStatus(null);
   }catch(e){
-    status.innerHTML=`<span class="err">Deu erro na busca (${esc(e.message)}). Confere sua internet e tenta de novo.</span>`;
+    setStatus("error",e.message);
   }finally{$("go").disabled=false;}
 };
 
@@ -733,9 +739,9 @@ $("gomod").onclick=async()=>{
     const qFixed=q.split(/\s+/).map(w=>correctWord(w)).join(" ");
     const hits=await search(t.join(" ")||qFixed,"mod",[],8);
     hits.forEach((h,i)=>h._score=100-i);
-    lastModResults=hits;
+    lastModResults=hits; lastModError=null;
     renderModResults();
-  }catch(e){$("modresults").innerHTML=`<p class="err">Erro na busca (${esc(e.message)}).</p>`;}
+  }catch(e){lastModError=e.message;renderModResults();}
   finally{$("gomod").disabled=false;}
 };
 </script>
@@ -747,19 +753,31 @@ want:"O que você quer no modpack?",wantPh:"Ex.: quero tecnologia e exploração
 dont:"O que você NÃO quer? (opcional)",dontPh:"Ex.: sem pesca, sem terror, nada de magia",
 version:"Versão do Minecraft",loader:"Loader",pc:"Seu PC",go:"🔍 Achar meu modpack",sort:"Ordenar por",sortRel:"Relevância",sortDl:"Mais downloads",sortNew:"Atualizado recentemente",
 hmod:"Procurar um mod específico",nmod:"Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.",
-lmodq:"Que mod você procura?",modqPh:"Ex.: mochila, minimapa, armas, voar, barcos melhores",gomod:"Procurar mod",warn:"⚠️ Não achou nada? Tenta procurar em inglês (ex.: swords, backpack, minimap) — a maioria dos mods tem nome e descrição em inglês."},
+lmodq:"Que mod você procura?",modqPh:"Ex.: mochila, minimapa, armas, voar, barcos melhores",gomod:"Procurar mod",title:"Modpack Finder — ache o modpack perfeito pra você",themeDark:"🌙 Escuro",themeLight:"☀️ Claro",
+chips:[["⚙️ Tecnologia","tecnologia e automação de máquinas, bem completo"],["🧙 Magia e aventura","magia, exploração e aventura com dungeons"],["👻 Terror","terror e sobrevivência difícil, monstros assustadores"],["🏰 Construção","construção e decoração, visual bonito e relaxante"],["🍃 Leve / vanilla+","leve e otimizado, vanilla melhorado, qualidade de vida"]],
+anyVersion:"Qualquer uma",anyLoader:"Tanto faz",pcNormal:"Normal",pcLight:"Fraco (quero leve)",pcHeavy:"Forte (pode pesar)",
+foot:'Protótipo — dados e downloads oficiais via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de remover um mod de um modpack, confira se outro mod depende dele: apagar um mod necessário faz o jogo crashar na abertura.',
+createdBy:"Criado por",warn:"⚠️ Não achou nada? Tenta procurar em inglês (ex.: swords, backpack, minimap) — a maioria dos mods tem nome e descrição em inglês."},
 en:{sub:'Describe the modpack of your dreams and what you <b>don\'t</b> want in it. We search real modpacks, mods and shaders on Modrinth and return the ones that match your vibe — with official download links.',
 want:"What do you want in your modpack?",wantPh:"E.g.: I want technology and exploration, machine automation, dungeons to explore and beautiful visuals",
 dont:"What do you NOT want? (optional)",dontPh:"E.g.: no fishing, no horror, no magic",
 version:"Minecraft version",loader:"Loader",pc:"Your PC",go:"🔍 Find my modpack",sort:"Sort by",sortRel:"Relevance",sortDl:"Most downloads",sortNew:"Recently updated",
 hmod:"Search for a specific mod",nmod:"Looking for a specific kind of mod? Describe it here and we will search.",
-lmodq:"What mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod",warn:"⚠️ Found nothing? Try searching in English (e.g. swords, backpack, minimap) — most mods are named and described in English."},
+lmodq:"What mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod",title:"Modpack Finder — find the perfect modpack for you",themeDark:"🌙 Dark",themeLight:"☀️ Light",
+chips:[["⚙️ Technology","technology and machine automation, really complete"],["🧙 Magic and adventure","magic, exploration and adventure with dungeons"],["👻 Horror","horror and hard survival, scary monsters"],["🏰 Building","building and decoration, beautiful and relaxing visuals"],["🍃 Light / vanilla+","lightweight, optimization, improved vanilla, quality of life"]],
+anyVersion:"Any",anyLoader:"Any",pcNormal:"Normal",pcLight:"Weak (keep it light)",pcHeavy:"Strong (can be heavy)",
+foot:'Prototype — official data and downloads via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Before removing a mod from a modpack, check whether another mod depends on it: deleting a required mod makes the game crash on launch.',
+createdBy:"Created by",warn:"⚠️ Found nothing? Try searching in English (e.g. swords, backpack, minimap) — most mods are named and described in English."},
 es:{sub:'Describe el modpack de tus sueños y lo que <b>no</b> quieres en él. Buscamos modpacks, mods y shaders reales en Modrinth y devolvemos los que combinan con tu estilo, con enlace oficial de descarga.',
 want:"¿Qué quieres en tu modpack?",wantPh:"Ej.: quiero tecnología y exploración, automatización de máquinas, mazmorras para explorar y un visual bonito",
 dont:"¿Qué NO quieres? (opcional)",dontPh:"Ej.: sin pesca, sin terror, nada de magia",
 version:"Versión de Minecraft",loader:"Loader",pc:"Tu PC",go:"🔍 Encontrar mi modpack",sort:"Ordenar por",sortRel:"Relevancia",sortDl:"Más descargas",sortNew:"Actualizado recientemente",
 hmod:"Buscar un mod específico",nmod:"¿Buscas un mod de algo específico? Descríbelo aquí y lo buscamos.",
-lmodq:"¿Qué mod buscas?",modqPh:"Ej.: mochila, minimapa, armas, volar, barcos mejores",gomod:"Buscar mod",warn:"⚠️ ¿No encontraste nada? Prueba buscar en inglés (ej.: swords, backpack, minimap) — la mayoría de los mods están en inglés."}
+lmodq:"¿Qué mod buscas?",modqPh:"Ej.: mochila, minimapa, armas, volar, barcos mejores",gomod:"Buscar mod",title:"Modpack Finder — encuentra el modpack perfecto para ti",themeDark:"🌙 Oscuro",themeLight:"☀️ Claro",
+chips:[["⚙️ Tecnología","tecnología y automatización de máquinas, bien completo"],["🧙 Magia y aventura","magia, exploración y aventura con mazmorras"],["👻 Terror","terror y supervivencia difícil, con monstruos"],["🏰 Construcción","construcción y decoración, visual bonito y relajante"],["🍃 Ligero / vanilla+","ligero, optimización, vanilla mejorado, calidad de vida"]],
+anyVersion:"Cualquiera",anyLoader:"Da igual",pcNormal:"Normal",pcLight:"Débil (lo quiero ligero)",pcHeavy:"Fuerte (puede pesar)",
+foot:'Prototipo — datos y descargas oficiales vía <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de quitar un mod de un modpack, comprueba si otro mod depende de él: borrar un mod necesario hace que el juego crashee al abrir.',
+createdBy:"Creado por",warn:"⚠️ ¿No encontraste nada? Prueba buscar en inglés (ej.: swords, backpack, minimap) — la mayoría de los mods están en inglés."}
 };
 function setLang(l){
   const t=I18N[l]; if(!t) return;
@@ -782,12 +800,25 @@ function setLang(l){
     document.getElementById("o-sort-rel").textContent=t.sortRel;
     document.getElementById("o-sort-dl").textContent=t.sortDl;
     document.getElementById("o-sort-new").textContent=t.sortNew;}
+  document.title=t.title;
+  t.chips.forEach((c,i)=>{const el=document.getElementById("chip"+i); if(el){el.textContent=c[0]; el.dataset.ex=c[1];}});
+  document.getElementById("o-version-any").textContent=t.anyVersion;
+  document.getElementById("o-loader-any").textContent=t.anyLoader;
+  document.getElementById("o-pc-normal").textContent=t.pcNormal;
+  document.getElementById("o-pc-light").textContent=t.pcLight;
+  document.getElementById("o-pc-heavy").textContent=t.pcHeavy;
+  document.getElementById("n-foot").innerHTML=t.foot;
+  document.getElementById("created-by").textContent=t.createdBy;
+  const tb=document.getElementById("themeBtn");
+  if(tb) tb.textContent=document.body.classList.contains("dark")?t.themeLight:t.themeDark;
+  ["suggest","suggestMod"].forEach(id=>{const el=document.getElementById(id); if(el){el.hidden=true; el.innerHTML="";}});
   localStorage.setItem("mf-lang",l);
   if(typeof renderSaved==="function"){renderSaved();renderResults();renderModResults();}
+  if(typeof renderStatus==="function") renderStatus();
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 const themeBtn=document.getElementById("themeBtn");
-function setTheme(d){document.body.classList.toggle("dark",d);themeBtn.textContent=d?"☀️ Claro":"🌙 Escuro";localStorage.setItem("mf-theme",d?"dark":"light");}
+function setTheme(d){document.body.classList.toggle("dark",d);const t=I18N[localStorage.getItem("mf-lang")]||I18N.pt;themeBtn.textContent=d?t.themeLight:t.themeDark;localStorage.setItem("mf-theme",d?"dark":"light");}
 themeBtn.onclick=()=>setTheme(!document.body.classList.contains("dark"));
 setTheme(localStorage.getItem("mf-theme")==="dark");
 setLang(localStorage.getItem("mf-lang")|| (navigator.language||"pt").slice(0,2));

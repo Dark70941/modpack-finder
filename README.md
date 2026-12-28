@@ -7,6 +7,7 @@ Publicado em https://dark70941.github.io/modpack-finder/ (repo `Dark70941/modpac
 ## O que funciona
 
 - Prompt livre nos 3 idiomas, traduzido para termos/categorias de busca, com busca também pelas palavras originais (temas nomeados tipo "demon slayer", "pokemon", "super-herói" funcionam)
+- **Interface inteira nos 3 idiomas** (PT/EN/ES): chips de exemplo, opções dos selects, botões, selos, favoritos/histórico, status/erros, rodapé e título da aba; trocar de idioma com resultados na tela retraduz tudo sem refazer a busca e sem perder filtros/favoritos (descrições de packs são conteúdo da fonte e ficam no idioma original)
 - **Tolerância a erro de digitação** nos temas conhecidos ("pokemom", "terrrror", "maggia" são corrigidos), sem casamento por substring solta
 - **Autocomplete** enquanto digita, só com sugestões que a busca sabe responder (temas + títulos do catálogo), nos 3 idiomas
 - Campo "o que você NÃO quer" — filtra resultados indesejados (modpacks e mods sugeridos) e orienta como remover um mod com segurança (checando dependências)
@@ -47,6 +48,7 @@ A integração com a API do CurseForge segue pendente de aprovação manual da c
 
 - 28 dez 2026 (v1): 100 prompts (50 PT, 30 EN, 20 ES) rodando o código real contra a API do Modrinth: 64/100 → correções → 100/100, 0 erros.
 - 28 dez 2026 (ranking): aceitação de terror em PT/EN/ES + typo (5 buscas, Cave Horror Project 1 em 1º nas 5), temas tecnologia/magia/skyblock/cozy/exploração com famosos no top 6, regressão temperatura/vida real (RLCraft em 1º), super-herói, pokemon/pokemom, demon slayer, exclusão sem pesca e filtros versão/loader/PC fraco — rodando o JS real contra a API viva.
+- 28 dez 2026 (i18n): auditoria completa PT/EN/ES em navegador headless com resultados e favorito na tela, trocando de idioma e conferindo o texto extraído de todos os rótulos (chips, selects, tema, cards/selos, favoritos/histórico, status, rodapé, título) — sem rótulo em português restando em EN/ES, selects/favoritos preservados, sem overflow; regressão "terror" na API viva com Cave Horror Project 1 em 1º.
 - 28 dez 2026 (v2): 17 buscas reais executando o JS do site contra a API viva — prompt de temperatura/vida real/progressão difícil, super-herói, demon slayer, pokemon, terror, cozy, tecnologia, exclusão (sem pesca), typos (pokemom/terrrror/maggia), EN, ES, filtros de versão/loader/PC fraco — **17/17 com modpacks, 0 erros**, com RAM/data/selos presentes nos cards. As 3 ordenações foram conferidas sobre a mesma busca (sem nova chamada). Favoritos/histórico conferidos com reload em navegador headless, claro e escuro, desktop e mobile, sem overflow horizontal.
 
 ## Ranking por popularidade (correção de 28 dez 2026)
