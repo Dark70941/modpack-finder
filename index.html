@@ -94,6 +94,11 @@
     <p class="note" id="status"></p>
   </div>
 
+  <div class="box">
+    <label for="cfkey">Chave da API do CurseForge (opcional, pra achar RLCraft e outros exclusivos de lá)</label>
+    <input id="cfkey" type="password" placeholder="Cole sua chave aqui — fica salva só no seu navegador">
+    <p class="note">Chave gratuita em console.curseforge.com → Create API Key. Ela nunca é enviada pra nenhum lugar além da API oficial do CurseForge.</p>
+  </div>
   <div id="results"></div>
 
   <div class="box" style="margin-top:28px">
@@ -166,6 +171,18 @@ async function search(query, type, extraFacets=[], limit=6){
   if(!r.ok) throw new Error("API "+r.status);
   return (await r.json()).hits;
 }
+
+async function searchCurseForge(query, classId){
+  const key=localStorage.getItem("mf-cfkey"); if(!key) return [];
+  const url=`https://api.curseforge.com/v1/mods/search?gameId=432&classId=${classId}&searchFilter=${encodeURIComponent(query)}&sortField=2&sortOrder=desc&pageSize=12`;
+  const r=await fetch(url,{headers:{"x-api-key":key,"Accept":"application/json"}});
+  if(!r.ok) return [];
+  const d=await r.json();
+  return (d.data||[]).map(m=>({project_id:"cf"+m.id,slug:m.slug,title:m.name,description:m.summary,
+    icon_url:m.logo?m.logo.thumbnailUrl:null,downloads:m.downloadCount,
+    display_categories:(m.categories||[]).map(c=>c.name),versions:[...new Set((m.latestFilesIndexes||[]).map(f=>f.gameVersion))].slice(-3),
+    _cf:m.links?m.links.websiteUrl:null}));
+}
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":n}
 function card(p, type){
@@ -179,7 +196,7 @@ function card(p, type){
     <div class="tags">${cats}</div>
     <div class="meta">⬇️ ${fmt(p.downloads)} downloads · versões: ${esc(vers)}</div>
     <div class="links">
-      <a class="btn" href="https://modrinth.com/${type}/${p.slug}" target="_blank" rel="noopener">Download oficial</a>
+      <a class="btn" href="${p._cf||`https://modrinth.com/${type}/${p.slug}`}" target="_blank" rel="noopener">Download oficial</a>
       <a class="btn ghost" href="${yt}" target="_blank" rel="noopener">▶ Vídeos</a>
     </div>
   </div>`;
@@ -214,6 +231,12 @@ $("go").onclick=async()=>{
       const hay=(h.title+" "+h.description+" "+(h.display_categories||[]).join(" ")).toLowerCase();
       h._score=wantTerms.filter(t=>hay.includes(t.split(" ")[0])).length*10+Math.log10(h.downloads+1)*3;
     });
+    // CurseForge (se a pessoa colou a chave): classId 4471 = modpacks
+    try{
+      const cf=await searchCurseForge(wantTerms.slice(0,3).join(" ")||want,4471);
+      for(const h of cf) if(!seen.has(h.project_id)){seen.add(h.project_id);packs.push(h);}
+      packs.forEach(h=>{if(h._score===undefined){const hay=(h.title+" "+h.description).toLowerCase();h._score=wantTerms.filter(t=>hay.includes(t.split(" ")[0])).length*10+Math.log10(h.downloads+1)*3;}});
+    }catch(e){}
     packs.sort((a,b)=>b._score-a._score);
     // Remove os que contêm o que a pessoa não quer
     if(dontTerms.length){
@@ -294,6 +317,9 @@ function setLang(l){
   localStorage.setItem("mf-lang",l);
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const cfInput=document.getElementById("cfkey");
+cfInput.value=localStorage.getItem("mf-cfkey")||"";
+cfInput.onchange=()=>localStorage.setItem("mf-cfkey",cfInput.value.trim());
 setLang(localStorage.getItem("mf-lang")|| (navigator.language||"pt").slice(0,2));
 </script>
 </body>
