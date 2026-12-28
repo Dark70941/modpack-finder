@@ -23,3 +23,9 @@ Site onde a pessoa descreve, em português e com as próprias palavras, o modpac
 - Compatibilidade automática: só sugerir mods da mesma versão/loader do modpack escolhido
 - Galeria de imagens e vídeos embutidos nos cards
 - Conta do usuário com favoritos e histórico
+
+## Testes de busca (28 dez 2026)
+100 prompts (50 PT, 30 EN, 20 ES) rodando o código real do site contra a API do Modrinth:
+- 1ª rodada: 64/100 com resultado, 36 vazios, 0 erros.
+- Correções: novos termos (skyblock, vila, biomas, oceano, create, botania, inverno, medieval, cozy, chefões...), bug "fazenda" casando com "end", e busca de reserva termo a termo quando vem pouco resultado.
+- Rodada final: 100/100 com resultado, 0 vazios, 0 erros.

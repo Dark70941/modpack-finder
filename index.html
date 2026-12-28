@@ -165,7 +165,7 @@ const MAP = [
   [/multiplayer|amigos|servidor/i, ["multiplayer"]],
   [/bonito|visual|gr[áa]fico|realista/i, ["realistic","beautiful"]],
   [/cria[çc][ãa]o|criativo/i, ["creative"]],
-  [/dimens|nether|end|portal/i, ["dimensions","nether","end"]],
+  [/dimens|nether|\bend\b|portal/i, ["dimensions","nether","end"]],
   [/animal|bicho|pet/i, ["animals","pets"]],
   [/transporte|carro|trem|barco|avi[ãa]o/i, ["transportation","vehicles"]],
   [/armazenamento|ba[úu]|mochila|invent[áa]rio/i, ["storage","backpack"]],
@@ -192,6 +192,19 @@ MAP.push(
   [/quests|classes|misiones|clases/i,["rpg","quests"]],
   [/storage|backpack|almacenamiento|mochila/i,["storage","backpack"]],
   [/animals|pets|animales|mascotas/i,["animals","pets"]],
+  [/skyblock|ilha no c[ée]u|isla/i,["skyblock"]],
+  [/vila|aldeia|village|pueblo|npc|com[ée]rcio/i,["village","minecolonies"]],
+  [/floresta|natureza|bioma|forest|biomes|bosque/i,["biomes","nature","exploration"]],
+  [/oceano|subaqu[áa]tico|ocean|oc[ée]ano/i,["ocean","aquatic","exploration"]],
+  [/botania/i,["botania","magic"]],
+  [/\bcreate\b|engrenagem|gears/i,["create","automation"]],
+  [/mining|caves|ores|miner[íi]a|cuevas/i,["mining","caves"]],
+  [/bows|archery/i,["bows","archery"]],
+  [/winter|snow|inverno|neve|invierno|nieve/i,["winter","snow"]],
+  [/zombi|apocalip/i,["zombie","apocalypse"]],
+  [/medieval|castelo|castle/i,["medieval","rpg"]],
+  [/cozy|aconchegante|acogedor/i,["cozy","farming","building"]],
+  [/chef|boss|jefe/i,["bosses","dungeons"]],
 );
 function terms(text){
   const out=new Set();
@@ -264,6 +277,14 @@ $("go").onclick=async()=>{
     for(const q of queries.length?queries:[want]){
       for(const h of await search(q,"modpack",facets,12)){
         if(!seen.has(h.project_id)){seen.add(h.project_id);packs.push(h);}
+      }
+    }
+    if(packs.length<3){
+      for(const t of wantTerms.slice(0,5)){
+        for(const h of await search(t,"modpack",facets,8)){
+          if(!seen.has(h.project_id)){seen.add(h.project_id);packs.push(h);}
+        }
+        if(packs.length>=6) break;
       }
     }
     // Rank: combina com os termos pedidos + popularidade (downloads)
