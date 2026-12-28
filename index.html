@@ -153,6 +153,11 @@ body:not(.dark) #themeBtn{color:#f6ead2}
 .big{display:flex}
 h2{display:inline-flex;align-items:center;gap:.45em}
 .meta .px{width:1.05em;height:1.05em;vertical-align:-.2em}
+.chip .px{width:22px;height:22px}
+.big .px{width:26px;height:26px}
+h2 .px{width:24px;height:24px}
+.badge .px{width:17px;height:17px}
+.lang .px{width:20px;height:20px}
 .favbtn{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;line-height:0}
 .favbtn .px{width:20px;height:20px}
 .suggest li{display:flex;align-items:center;gap:.5em}
@@ -250,7 +255,7 @@ h2{display:inline-flex;align-items:center;gap:.45em}
 <script>
 // ---- icones pixel art proprios (grade 16x16, SVG inline, sem asset externo) ----
 const PX_PAL={"#": "#201631", "W": "#fff6e5", "R": "#e63946", "r": "#ff8fa3", "P": "#ff5d8f", "G": "#57cc4a", "g": "#2f9e44", "L": "#b6f09c", "B": "#3a86ff", "b": "#8fd8f2", "N": "#1d3557", "Y": "#ffd166", "O": "#f4842c", "o": "#9c5a24", "T": "#d9a05b", "V": "#7c5cff", "v": "#c9b8ff", "S": "#c7cfda", "s": "#7a8699", "C": "#4ecdc4", "E": "#3d2b1f", "D": "#5b3a8e", "A": "#8a5a2b", "F": "#f2c9d8", "H": "#6ee7ff"};
-const PX_ICONS={"moon": "................/.....####......./...##YYYY##...../..#YYYY#......../..#YYY#........./.#YYY#........../.#YY#.........../.#YY#.........../.#YY#.........../.#YY#.........../.#YYY#........../..#YYY#........./..#YYYY#......../...##YYYY##...../.....####......./................", "sun": ".......OO......./..O....OO....O../...O..OOOO..O.../....OYYYYYYO..../.....YYYYYY...../.OO.YYWYYYYY.OO./..OYYYYYYYYYYO../...YYOYYYYOYY.../...YYYYYYYYYY.../..OYYYYYYYYYYO../.OO.YYYYYYYY.OO./.....YYYYYY...../....OYYYYYYO..../...O..OOOO..O.../..O....OO....O../.......OO.......", "flag-br": "................/.##############./.#GGGGGGGGGGGG#./.#GGGYYYYYYGGG#./.#GGYYBBBBYYGG#./.#GYYBBBBBBYYG#./.#GYBBWWBBBBYG#./.#GYBBBBBBBBYG#./.#GYYBBBBBBYYG#./.#GGYYBBBBYYGG#./.#GGGYYYYYYGGG#./.#GGGGGGGGGGGG#./.##############./................/................/................", "flag-us": "................/.##############./.#NNNRRRRRRRRR#./.#NWNWWRRRRRRR#./.#NNNWWWWWWWWW#./.#NWNWWRRRRRRR#./.#NNNWWWWWWWWW#./.#WWWWRRRRRRRR#./.#RRRRRRRRRRRR#./.#WWWWWWWWWWWW#./.#RRRRRRRRRRRR#./.#WWWWWWWWWWWW#./.##############./................/................/................", "flag-es": "................/.##############./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.#YYYYYYYYYYYY#./.#YYRRYYYYYYYY#./.#YYRRYYYYYYYY#./.#YYYYYYYYYYYY#./.#YYYYYYYYYYYY#./.#YYYYYYYYYYYY#./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.##############./................/................/................", "gear": "......####....../......#ss#....../..##..#ss#..##../.#ss#.#ss#.#ss#./..#ssssssssss#../...#ss####ss#.../.##s#s....s#s##./.#sss..##..sss#./.#sss.#WW#.sss#./.##s#s.##.s#s##./...#ss####ss#.../..#ssssssssss#../.#ss#.#ss#.#ss#./..##..#ss#..##../......#ss#....../......####......", "wizard": ".......##......./......#VV#....../......#VV#....../.....#VVVV#...../.....#VYVV#...../....#VVVVVV#..../....#VVYVVV#..../...#VVVVVVVV#.../...#VVVVYVVV#.../..#VVVVVVVVVV#../.#DDDDDDDDDDDD#./.##DDDYYYYDDD##./....#TTTTTT#..../....#T#TT#T#..../....#TTTTTT#..../.....######.....", "ghost": "................/.....######...../...##WWWWWW##.../..#WWWWWWWWWW#../..#WW##WW##WW#../..#WW##WW##WW#../..#WWWWWWWWWW#../..#WWWW##WWWW#../..#WWWWWWWWWW#../..#WWrWWWWrWW#../..#WWWWWWWWWW#../..#WWWWWWWWWW#../..#WWWWWWWWWW#../..#W#W#WW#W#W#../...#.#..#..#.#../................", "castle": ".......##......./.......#R#....../.......#RR#...../..##...#....##../..#s#..##...#s#./..#ss#....#ss#../..#ssssssssss#../..#sYs####sYs#../..#ssssssssss#../..#sss####sss#../..#sss#EE#sss#../..#sYs#EE#sYs#../..#sss#EE#sss#../..#sss#EE#sss#../..############../................", "leaf": "..........####../........##GGGG#./......##GGLGGGG#/....##GGLGGGGG#./...#GGLGGGGG##../..#GLGGGGG##..../..#GGGGG##....../.#GGGG##......../.#GGG##........./#gGG#.........../#gG#............/##............../................/................/................/................", "search": "....######....../..##bbbbbb##..../.#bbWWbbbbbb#.../.#bWWbbbbbbb#.../#bbbbbbbbbbb#.../#bbbbbbbbbbb#.../#bbbbbbbbbbb#.../.#bbbbbbbbb#..../.#bbbbbbbb#...../..##bbbb##....../....######....../.......##AA#..../........#AA#..../.........#AA#.../..........#AA#../...........##...", "star": ".......##......./......#YY#....../......#YY#....../.....#YYYY#...../.#####YYYY#####./.#YYYYYYYYYYYY#./..#YYYYYYYYYY#../...#YYYYYYYY#.../....#YYYYYY#..../....#YY##YY#..../...#YY#..#YY#.../...#Y#....#Y#.../..##........##../................/................/................", "heart": "................/..####....####../.#RRRR#..#RRRR#./#RWRRRR##RRRRRR#/#RWRRRRRRRRRRRR#/#RRRRRRRRRRRRRR#/.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./..#RRRRRRRRRR#../...#RRRRRRRR#.../....#RRRRRR#..../.....#RRRR#...../......#RR#....../.......##......./................/................", "heart-o": "................/..PPPP....PPPP../.P....P..P....P./P......PP......P/P..............P/P..............P/.P............P./.P............P./..P..........P../...P........P.../....P......P..../.....P....P...../......P..P....../.......PP......./................/................", "scroll": "..##########..../.#TTTTTTTTTT#.../#TWWWWWWWWWW#.../#TWssssssssW#.../.#WWWWWWWWWW#.../.#WssssssssW#.../.#WWWWWWWWWW#.../.#WssssssWW#..../.#WWWWWWWWWW#.../.#WssssssssW#.../.#WWWWWWWWWW#.../#TWWWWWWWWWW#.../#TWWWWWWWWWT#.../.#TTTTTTTTTT#.../..##########..../................", "pot": "....G....G....../...#G#..#G#...../....#....#....../..############../.#ssssssssssss#./#sGGGGGGGGGGGGs#/#sGgGGGGGGgGGs#./.#ssssssssssss#./.#sOOssssssOOs#./..#sOOOOOOOOs#../...#ssssssss#.../....########..../...##......##.../..#OO#....#OO#../..####....####../................", "server": ".##############./.#ssssssssssss#./.#sGGsssssssss#./.#ssssssssssss#./.##############./.#ssssssssssss#./.#sYYsssssssss#./.#ssssssssssss#./.##############./.#ssssssssssss#./.#sRRsssssssss#./.#ssssssssssss#./.##############./................/................/................", "brain": "....####.####.../..##rrrr#rrrr##./.#rrWrrrrrrrrr#./.#rrrr#rrrr#rr#./#rrrrr#rrrrrrr#./#rr#rrrr#rr#rr#./.#rrrrrr#rrrr#../..#rr#rrrr#rr#../.#rrrr#rrrrrr#../#rrr#rrrr#rrrr#./#rrrrrr#rrrr#r#./.#rr#rrrrrr#r#../..##rrrrrrrr##../....########..../................/................", "download": ".......GG......./......#GG#....../......#GG#....../......#GG#....../......#GG#....../....########..../...#GGGGGGGG#.../....#GGGGGG#..../.....#GGGG#...../......#GG#....../.......##......./..gggggggggggg../..g..........g../..gggggggggggg../................/................", "play": "................/....##........../....#GG#......../....#GGG#......./....#GGGG#....../....#GGGGG#...../....#GGGGGG#..../....#GGGGGGG#.../....#GGGGGG#..../....#GGGGG#...../....#GGGG#....../....#GGG#......./....#GG#......../....##........../................/................", "calendar": "..##........##../..#s#......#s#../.##############./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.##############./.#WWWWWWWWWWWW#./.#WssWssWssWW#../.#WWWWWWWWWWWW#./.#WssWssWssWW#../.#WWWWWWWWWWWW#./.#WssWssWWWWW#../.#WWWWWWWWWWWW#./.##############./................/................", "chip": "..g..g..g..g..../..g..g..g..g..../.############.../.#gggggggggg#.../g.#gGGGGGGGGg#.g/g.#gG######Gg#.g/g.#gG#CCCC#Gg#.g/g.#gG#CWWC#Gg#.g/g.#gG#CCCC#Gg#.g/g.#gG######Gg#.g/g.#gGGGGGGGGg#.g/.#gggggggggg#.../.############.../..g..g..g..g..../..g..g..g..g..../................", "backpack": ".....######...../....#AAAAAA#..../...##########.../..#oooooooooo#../..#oTTTTTTTTo#../..#oT######To#../..#oo#YYYY#oo#../..#oo#Y##Y#oo#../..#oo#YYYY#oo#../..#oo######oo#../..#oooooooooo#../..#oo#oooo#oo#../..#oooooooooo#../...##########.../................/................", "puzzle": ".....####......./....#VVVV#....../...#VVVVVV#...../.###VVVVVV###.../.#VVVVVVVVVV#.../.#VVVV##VVVV#.../.#VVV#WW#VVV#.../.#VVV#WW#VVV#.../.#VVVV##VVVV#.../.#VVVVVVVVVV#.../.#VVVVVVVVVV#.../.############.../................/................/................/................", "sparkles": ".......Y......../......YYY...Y.../......YYY..YYY../..Y...YYY..YYY../.YYY..YYY...Y.../.YYY.YYYYY....../..Y.YYYYYYY..Y../....YYYWYYY.YYY./....YYYYYYY.YYY./.....YYYYY...Y../..Y...YYY......./.YYY..YYY......./.YYY..YYY......./..Y....Y......../................/................", "ban": ".....######...../...##RRRRRR##.../..#RRRWWWWRRR#../.#RRWWWWWWWWRR#./.#RWWWWWWWWWR#../#RWWWWWWWWRRWR#./#RWWWWWWWRRWWR#./#RWWWWWRRWWWR#../#RWWWRRWWWWWR#../#RWWRRWWWWWWR#../.#RRRWWWWWWWR#../.#RRRWWWWWWRR#../..#RRRWWWWRRR#../...##RRRRRR##.../.....######...../................", "clock": ".....######...../...##WWWWWW##.../..#WWWWWWWWWW#../.#WWWW##WWWWWW#./.#WWWW##WWWWWW#./#WWWWW##WWWWWWW#/#WWWWW##WWWWWWW#/#WWWWW#####WWWW#/#WWWWWWWWWWWWWW#/.#WWWWWWWWWWWW#./.#WWWWWWWWWWWW#./..#WWWWWWWWWW#../...##WWWWWW##.../.....######...../................/................", "smile": ".....######...../...##YYYYYY##.../..#YYYYYYYYYY#../.#YY##YYYY##YY#./.#YY##YYYY##YY#./#YYYYYYYYYYYYYY#/#YYYYYYYYYYYYYY#/#YY#YYYYYYYY#YY#/.#YY#YYYYYY#YY#./.#YYY######YYY#./..#YYYYYYYYYY#../...##YYYYYY##.../.....######...../................/................/................", "warn": ".......##......./......#YY#....../......#YY#....../.....#YYYY#...../.....#Y##Y#...../....#YY##YY#..../....#YY##YY#..../...#YYY##YYY#.../...#YYY##YYY#.../..#YYYYYYYYYY#../..#YYYY##YYYY#../.#YYYYY##YYYYY#./.#YYYYYYYYYYYY#./################/................/................", "trash": "....########..../...#ssssssss#.../..############../..#SSSSSSSSSS#../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#SSSSSSSS#.../....########..../................/................/................/................", "cube": ".##############./.#GGGGGGGGGGGG#./.#GLGGgGGGLGGG#./.#GGGGGGGGGGGG#./.#GoGooGGooGoG#./.#oooooooooooo#./.#ooTTooooTToo#./.#oooooooooooo#./.#ooooooTToooo#./.#oooooooooooo#./.#ooTToooooooo#./.#oooooooooooo#./.#oooooooooooo#./.##############./................/................"};
+const PX_ICONS={"moon": "................/.....####......./...##YYYY##...../..#YYYY#......../..#YYY#........./.#YYY#........../.#YY#.........../.#YY#.........../.#YY#.........../.#YY#.........../.#YYY#........../..#YYY#........./..#YYYY#......../...##YYYY##...../.....####......./................", "sun": ".......OO......./..O....OO....O../...O..OOOO..O.../....OYYYYYYO..../.....YYYYYY...../.OO.YYWYYYYY.OO./..OYYYYYYYYYYO../...YYOYYYYOYY.../...YYYYYYYYYY.../..OYYYYYYYYYYO../.OO.YYYYYYYY.OO./.....YYYYYY...../....OYYYYYYO..../...O..OOOO..O.../..O....OO....O../.......OO.......", "flag-br": "................/.##############./.#GGGGGGGGGGGG#./.#GGGYYYYYYGGG#./.#GGYYBBBBYYGG#./.#GYYBBBBBBYYG#./.#GYBBWWBBBBYG#./.#GYBBBBBBBBYG#./.#GYYBBBBBBYYG#./.#GGYYBBBBYYGG#./.#GGGYYYYYYGGG#./.#GGGGGGGGGGGG#./.##############./................/................/................", "flag-us": "................/.##############./.#NNNRRRRRRRRR#./.#NWNWWRRRRRRR#./.#NNNWWWWWWWWW#./.#NWNWWRRRRRRR#./.#NNNWWWWWWWWW#./.#WWWWRRRRRRRR#./.#RRRRRRRRRRRR#./.#WWWWWWWWWWWW#./.#RRRRRRRRRRRR#./.#WWWWWWWWWWWW#./.##############./................/................/................", "flag-es": "................/.##############./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.#YYYYYYYYYYYY#./.#YYRRYYYYYYYY#./.#YYRRYYYYYYYY#./.#YYYYYYYYYYYY#./.#YYYYYYYYYYYY#./.#YYYYYYYYYYYY#./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.##############./................/................/................", "gear": "....###..###..../....###..###..../..############../..#SSSSSSSSSS#../###SSS####SSS###/#SSSS#....#SSSS#/#SSS#......#SSS#/###S#......#S###/###S#......#S###/#SSS#......#SSS#/#SSSS#....#SSSS#/###SSS####SSS###/..#ssssssssss#../..############../....###..###..../....###..###....", "wizard": ".......##......./......#TT#....../......#TT#....../.....######...../.....#bbbb#...../....##bbbb##..../...#bbVVVVbb#.../..#bVVVVVVVVb#../.#bVVrVVVVVVb#../.#VVVVVVrVVVV#../.#VVrVVVVVVVV#../.#VVVVVVVVVVV#../..#VVVVVVVVVV#../...#VVVVVVVV#.../....########..../................", "ghost": "................/.....######...../...##WWWWWW##.../..#WWWWWWWWWW#../..#WW##WW##WW#../..#WW##WW##WW#../..#WWWWWWWWWW#../..#WWWW##WWWW#../..#WWWWWWWWWW#../..#WWrWWWWrWW#../..#WWWWWWWWWW#../..#WWWWWWWWWW#../..#WWWWWWWWWW#../..#W#W#WW#W#W#../...#.#..#..#.#../................", "castle": ".###...###...###/.#T#...#T#...#T#/.#T#####T#####T#/.#TTTTTTTTTTTTT#/.#T##TT##TT##TT#/.#TTTTTTTTTTTTT#/.##TT##TT##TT##./.#TTTTTTTTTTTTT#/.#TT##T###T##TT#/.#TTTTT#E#TTTTT#/.#T##TT#E#TT##T#/.#TTTTT#E#TTTTT#/.#TT##T#E#TT##T#/.#TTTTT#E#TTTTT#/.###############/................", "leaf": "..........####../........##GGGG#./......##GGLGGGG#/....##GGLGGGGG#./...#GGLGGGGG##../..#GLGGGGG##..../..#GGGGG##....../.#GGGG##......../.#GGG##........./#gGG#.........../#gG#............/##............../................/................/................/................", "search": "....########..../..##bbbbbbbb##../.#bbb######bbb#./#bbb#......#bbb#/#bb#..WW....#bb#/#bb#.WW......#b#/#bb#.........#b#/#bb#.........#b#/.#bb#......#bbb#/.#bbb######bbb#./..##bbbbbbbb##../....########AA#./..........#AAA#./...........#AAA#/............#AA./.............##.", "star": ".......##......./......#YY#....../......#YY#....../.....#YYYY#...../.#####YYYY#####./.#YYYYYYYYYYYY#./..#YYYYYYYYYY#../...#YYYYYYYY#.../....#YYYYYY#..../....#YY##YY#..../...#YY#..#YY#.../...#Y#....#Y#.../..##........##../................/................/................", "heart": "................/..####....####../.#RRRR#..#RRRR#./#RWRRRR##RRRRRR#/#RWRRRRRRRRRRRR#/#RRRRRRRRRRRRRR#/.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./..#RRRRRRRRRR#../...#RRRRRRRR#.../....#RRRRRR#..../.....#RRRR#...../......#RR#....../.......##......./................/................", "heart-o": "................/..PPPP....PPPP../.P....P..P....P./P......PP......P/P..............P/P..............P/.P............P./.P............P./..P..........P../...P........P.../....P......P..../.....P....P...../......P..P....../.......PP......./................/................", "scroll": "..##########..../.#TTTTTTTTTT#.../#TWWWWWWWWWW#.../#TWssssssssW#.../.#WWWWWWWWWW#.../.#WssssssssW#.../.#WWWWWWWWWW#.../.#WssssssWW#..../.#WWWWWWWWWW#.../.#WssssssssW#.../.#WWWWWWWWWW#.../#TWWWWWWWWWW#.../#TWWWWWWWWWT#.../.#TTTTTTTTTT#.../..##########..../................", "pot": "....G....G....../...#G#..#G#...../....#....#....../..############../.#ssssssssssss#./#sGGGGGGGGGGGGs#/#sGgGGGGGGgGGs#./.#ssssssssssss#./.#sOOssssssOOs#./..#sOOOOOOOOs#../...#ssssssss#.../....########..../...##......##.../..#OO#....#OO#../..####....####../................", "server": ".##############./.#ssssssssssss#./.#sGGsssssssss#./.#ssssssssssss#./.##############./.#ssssssssssss#./.#sYYsssssssss#./.#ssssssssssss#./.##############./.#ssssssssssss#./.#sRRsssssssss#./.#ssssssssssss#./.##############./................/................/................", "brain": "....####.####.../..##rrrr#rrrr##./.#rrWrrrrrrrrr#./.#rrrr#rrrr#rr#./#rrrrr#rrrrrrr#./#rr#rrrr#rr#rr#./.#rrrrrr#rrrr#../..#rr#rrrr#rr#../.#rrrr#rrrrrr#../#rrr#rrrr#rrrr#./#rrrrrr#rrrr#r#./.#rr#rrrrrr#r#../..##rrrrrrrr##../....########..../................/................", "download": ".......GG......./......#GG#....../......#GG#....../......#GG#....../......#GG#....../....########..../...#GGGGGGGG#.../....#GGGGGG#..../.....#GGGG#...../......#GG#....../.......##......./..gggggggggggg../..g..........g../..gggggggggggg../................/................", "play": "................/....##........../....#GG#......../....#GGG#......./....#GGGG#....../....#GGGGG#...../....#GGGGGG#..../....#GGGGGGG#.../....#GGGGGG#..../....#GGGGG#...../....#GGGG#....../....#GGG#......./....#GG#......../....##........../................/................", "calendar": "..##........##../..#s#......#s#../.##############./.#RRRRRRRRRRRR#./.#RRRRRRRRRRRR#./.##############./.#WWWWWWWWWWWW#./.#WssWssWssWW#../.#WWWWWWWWWWWW#./.#WssWssWssWW#../.#WWWWWWWWWWWW#./.#WssWssWWWWW#../.#WWWWWWWWWWWW#./.##############./................/................", "chip": "..g..g..g..g..../..g..g..g..g..../.############.../.#gggggggggg#.../g.#gGGGGGGGGg#.g/g.#gG######Gg#.g/g.#gG#CCCC#Gg#.g/g.#gG#CWWC#Gg#.g/g.#gG#CCCC#Gg#.g/g.#gG######Gg#.g/g.#gGGGGGGGGg#.g/.#gggggggggg#.../.############.../..g..g..g..g..../..g..g..g..g..../................", "backpack": ".....######...../....#AAAAAA#..../...##########.../..#oooooooooo#../..#oTTTTTTTTo#../..#oT######To#../..#oo#YYYY#oo#../..#oo#Y##Y#oo#../..#oo#YYYY#oo#../..#oo######oo#../..#oooooooooo#../..#oo#oooo#oo#../..#oooooooooo#../...##########.../................/................", "puzzle": "..####....####../.#VVVV#..#PPPP#./#VVVVV####PPPP#./#VVVVVVVVPPPP#../#VVV###VV#PP#.../.####..#VV####../....#..#VV#...../..####....####../.#GGGG#..#YYYY#./#GGGGG####YYYY#./#GGGGGGGGYYYY#../#GGG###GG#YY#.../.####..#GG####../....#..#GG#...../................/................", "sparkles": ".......Y......../......YYY...Y.../......YYY..YYY../..Y...YYY..YYY../.YYY..YYY...Y.../.YYY.YYYYY....../..Y.YYYYYYY..Y../....YYYWYYY.YYY./....YYYYYYY.YYY./.....YYYYY...Y../..Y...YYY......./.YYY..YYY......./.YYY..YYY......./..Y....Y......../................/................", "ban": ".....######...../...##RRRRRR##.../..#RRRWWWWRRR#../.#RRWWWWWWWWRR#./.#RWWWWWWWWWR#../#RWWWWWWWWRRWR#./#RWWWWWWWRRWWR#./#RWWWWWRRWWWR#../#RWWWRRWWWWWR#../#RWWRRWWWWWWR#../.#RRRWWWWWWWR#../.#RRRWWWWWWRR#../..#RRRWWWWRRR#../...##RRRRRR##.../.....######...../................", "clock": ".....######...../...##WWWWWW##.../..#WWWWWWWWWW#../.#WWWW##WWWWWW#./.#WWWW##WWWWWW#./#WWWWW##WWWWWWW#/#WWWWW##WWWWWWW#/#WWWWW#####WWWW#/#WWWWWWWWWWWWWW#/.#WWWWWWWWWWWW#./.#WWWWWWWWWWWW#./..#WWWWWWWWWW#../...##WWWWWW##.../.....######...../................/................", "smile": ".....######...../...##YYYYYY##.../..#YYYYYYYYYY#../.#YY##YYYY##YY#./.#YY##YYYY##YY#./#YYYYYYYYYYYYYY#/#YYYYYYYYYYYYYY#/#YY#YYYYYYYY#YY#/.#YY#YYYYYY#YY#./.#YYY######YYY#./..#YYYYYYYYYY#../...##YYYYYY##.../.....######...../................/................/................", "warn": ".......##......./......#YY#....../......#YY#....../.....#YYYY#...../.....#Y##Y#...../....#YY##YY#..../....#YY##YY#..../...#YYY##YYY#.../...#YYY##YYY#.../..#YYYYYYYYYY#../..#YYYY##YYYY#../.#YYYYY##YYYYY#./.#YYYYYYYYYYYY#./################/................/................", "trash": "....########..../...#ssssssss#.../..############../..#SSSSSSSSSS#../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#S#S##S#S#.../...#SSSSSSSS#.../....########..../................/................/................/................", "cube": ".##############./.#GGGGGGGGGGGG#./.#GLGGgGGGLGGG#./.#GGGGGGGGGGGG#./.#GoGooGGooGoG#./.#oooooooooooo#./.#ooTTooooTToo#./.#oooooooooooo#./.#ooooooTToooo#./.#oooooooooooo#./.#ooTToooooooo#./.#oooooooooooo#./.#oooooooooooo#./.##############./................/................"};
 const CHIP_ICONS=["gear","wizard","ghost","castle","leaf"];
 function px(name,cls){const rows=(PX_ICONS[name]||"").split("/");let r="";
   rows.forEach((row,y)=>{let x=0;while(x<16){const c=row[x];
@@ -443,9 +448,9 @@ function scorePack(h,wantTerms,rawWords){
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":n}
 const L10N={
-pt:{dl:"Download oficial",vid:"Vídeos",downloads:"downloads",versions:"versões",ram:"RAM est.",updated:"atualizado em",quests:"Com missões",kitchen:"Livre / kitchen sink",server:"Bom pra servidor",semantic:"Índice semântico",onCf:"no CurseForge",fav:"Favoritar",unfav:"Remover dos favoritos",empty:"Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader.",describeFirst:"Descreve primeiro o que você quer no modpack",searching:"Buscando no Modrinth...",searchError:m=>`Deu erro na busca (${m}). Confere sua internet e tenta de novo.`,modError:m=>`Erro na busca (${m}).`},
-en:{dl:"Official download",vid:"Videos",downloads:"downloads",versions:"versions",ram:"Est. RAM",updated:"updated",quests:"With quests",kitchen:"Freeform / kitchen sink",server:"Server-friendly",semantic:"Semantic index",onCf:"on CurseForge",fav:"Favorite",unfav:"Remove from favorites",empty:"Nothing found with these criteria. Try loosening the version or loader.",describeFirst:"Describe what you want in your modpack first",searching:"Searching Modrinth...",searchError:m=>`Search failed (${m}). Check your internet and try again.`,modError:m=>`Search error (${m}).`},
-es:{dl:"Descarga oficial",vid:"Videos",downloads:"descargas",versions:"versiones",ram:"RAM est.",updated:"actualizado el",quests:"Con misiones",kitchen:"Libre / kitchen sink",server:"Bueno para servidor",semantic:"Índice semántico",onCf:"en CurseForge",fav:"Favorito",unfav:"Quitar de favoritos",empty:"Nada encontrado con estos criterios. Prueba aflojar la versión o el loader.",describeFirst:"Describe primero lo que quieres en tu modpack",searchError:m=>`Error en la búsqueda (${m}). Revisa tu internet e inténtalo de nuevo.`,modError:m=>`Error en la búsqueda (${m}).`,searching:"Buscando en Modrinth..."}};
+pt:{dl:"Download oficial",vid:"Vídeos",downloads:"downloads",versions:"versões",ram:"RAM est.",updated:"atualizado em",quests:"Com missões",kitchen:"Livre / kitchen sink",server:"Bom pra servidor",semantic:"Índice semântico",onCf:"no CurseForge",fav:"Favoritar",unfav:"Remover dos favoritos",empty:"Nada encontrado com esses critérios. Tenta afrouxar a versão ou o loader.",describeFirst:"Descreve primeiro o que você quer no modpack",searching:"Buscando no Modrinth...",searchError:m=>`Deu erro na busca (${m}). Confere sua internet e tenta de novo.`,modError:m=>`Erro na busca (${m}).`,shaderFor:v=>`Só shaders com suporte a ${v} (versão do filtro/pack) — nada de shader que não roda nessa versão.`},
+en:{dl:"Official download",vid:"Videos",downloads:"downloads",versions:"versions",ram:"Est. RAM",updated:"updated",quests:"With quests",kitchen:"Freeform / kitchen sink",server:"Server-friendly",semantic:"Semantic index",onCf:"on CurseForge",fav:"Favorite",unfav:"Remove from favorites",empty:"Nothing found with these criteria. Try loosening the version or loader.",describeFirst:"Describe what you want in your modpack first",searching:"Searching Modrinth...",searchError:m=>`Search failed (${m}). Check your internet and try again.`,modError:m=>`Search error (${m}).`,shaderFor:v=>`Only shaders that support ${v} (the filtered/pack version) — no shaders that won't run on it.`},
+es:{dl:"Descarga oficial",vid:"Videos",downloads:"descargas",versions:"versiones",ram:"RAM est.",updated:"actualizado el",quests:"Con misiones",kitchen:"Libre / kitchen sink",server:"Bueno para servidor",semantic:"Índice semántico",onCf:"en CurseForge",fav:"Favorito",unfav:"Quitar de favoritos",empty:"Nada encontrado con estos criterios. Prueba aflojar la versión o el loader.",describeFirst:"Describe primero lo que quieres en tu modpack",searchError:m=>`Error en la búsqueda (${m}). Revisa tu internet e inténtalo de nuevo.`,modError:m=>`Error en la búsqueda (${m}).`,shaderFor:v=>`Solo shaders compatibles con ${v} (versión del filtro/pack), nada que no funcione en esa versión.`,searching:"Buscando en Modrinth..."}};
 function lang(){const l=localStorage.getItem("mf-lang");return L10N[l]?l:"pt";}
 function T(){return L10N[lang()];}
 // Estimativa de RAM (faixa) a partir de sinais reais: pack pesado conhecido,
@@ -481,7 +486,10 @@ function card(p, type){
   CARD_REGISTRY.set(String(p.project_id),{p,type});
   const loaders=["fabric","forge","neoforge","quilt"].filter(l=>(p.categories||[]).includes(l)||(p.loaders||[]).includes(l));
   const cats=[...loaders,...(p.display_categories||[])].slice(0,5).map(c=>`<span class="tag">${esc(c)}</span>`).join("");
-  const vers=(p.versions||[]).slice(-3).join(", ");
+  const vers=[...(p.versions||[])].sort((a,b)=>{
+    const pa=a.split(".").map(Number),pb=b.split(".").map(Number);
+    for(let i=0;i<3;i++){const d=(pa[i]||0)-(pb[i]||0); if(d) return d;} return 0;
+  }).slice(-3).join(", ");
   const yt=`https://www.youtube.com/results?search_query=${encodeURIComponent(p.title+" official trailer showcase minecraft")}`;
   const fav=isFav(p.project_id);
   const ram=type==="modpack"?estimateRam(p):null;
@@ -508,9 +516,10 @@ function card(p, type){
     </div>
   </div>`;
 }
-function section(title, hits, type, icon){
-  if(!hits.length) return `<h2>${icon?px(icon):""}${title}</h2><p class="note">${T().empty}</p>`;
-  return `<h2>${icon?px(icon):""}${title}</h2><div class="grid">${hits.map(h=>card(h,type)).join("")}</div>`;
+function section(title, hits, type, icon, note){
+  const head=`<h2>${icon?px(icon):""}${title}</h2>`+(note?`<p class="note" style="margin:-6px 0 14px">${px("cube")} ${note}</p>`:"");
+  if(!hits.length) return head+`<p class="note">${T().empty}</p>`;
+  return head+`<div class="grid">${hits.map(h=>card(h,type)).join("")}</div>`;
 }
 const $=id=>document.getElementById(id);
 // ---- estado p/ ordenar sem nova busca ----
@@ -538,7 +547,7 @@ function renderResults(){
   let html=section(t.packs,sortHits(lastResults.packs).slice(0,6),"modpack","backpack");
   if(lastResults.dont) html+=`<p class="note" style="margin-top:10px">${px("ban")} ${t.filtered(esc(lastResults.dont))}</p>`;
   html+=section(t.mods,sortHits(lastResults.mods).slice(0,6),"mod","puzzle");
-  html+=section(t.shaders,sortHits(lastResults.shaders).slice(0,4),"shader","sparkles");
+  html+=section(t.shaders,sortHits(lastResults.shaders).slice(0,4),"shader","sparkles",lastResults.shaderVersion?T().shaderFor(lastResults.shaderVersion):"");
   $("results").innerHTML=html;
 }
 function renderModResults(){
@@ -562,27 +571,36 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-fav]"); if(b){toggleFav(b.dataset.fav);return;}
   const h=e.target.closest("[data-hist]"); if(h){
     const item=loadJSON("mf-history",[])[+h.dataset.hist]; if(!item) return;
-    $("want").value=item.want; $("dont").value=item.dont||"";
-    $("version").value=item.version||""; $("loader").value=item.loader||""; $("pc").value=item.pc||"";
-    $("go").click(); window.scrollTo({top:0,behavior:"smooth"});
+    if(item.kind==="mod"){ // busca de mod especifico
+      $("modq").value=item.modq||item.want||"";
+      $("gomod").click();
+      $("modq").scrollIntoView({behavior:"smooth",block:"center"});
+    }else{ // modpack (itens antigos sem kind caem aqui)
+      $("want").value=item.want; $("dont").value=item.dont||"";
+      $("version").value=item.version||""; $("loader").value=item.loader||""; $("pc").value=item.pc||"";
+      $("go").click(); window.scrollTo({top:0,behavior:"smooth"});
+    }
   }
   if(e.target.id==="clearHist"){localStorage.removeItem("mf-history");renderSaved();}
   if(e.target.id==="clearFavs"){localStorage.setItem("mf-favs","[]");renderSaved();renderResults();renderModResults();}
 });
 function pushHistory(item){
-  let hist=loadJSON("mf-history",[]).filter(x=>x.want!==item.want||x.dont!==item.dont);
+  const key=x=>(x.kind||"modpack")+"|"+(x.kind==="mod"?(x.modq||x.want||""):x.want+"|"+(x.dont||""));
+  let hist=loadJSON("mf-history",[]).filter(x=>key(x)!==key(item));
   hist.unshift(item); localStorage.setItem("mf-history",JSON.stringify(hist.slice(0,12)));
 }
-const SAVED_T={pt:{title:"Favoritos e histórico",favs:"Seus favoritos",hist:"Buscas recentes (clique pra repetir)",clearHist:"Limpar histórico",clearFavs:"Limpar favoritos"},
-en:{title:"Favorites and history",favs:"Your favorites",hist:"Recent searches (click to repeat)",clearHist:"Clear history",clearFavs:"Clear favorites"},
-es:{title:"Favoritos e historial",favs:"Tus favoritos",hist:"Búsquedas recientes (clic para repetir)",clearHist:"Limpiar historial",clearFavs:"Limpiar favoritos"}};
+const SAVED_T={pt:{title:"Favoritos e histórico",favs:"Seus favoritos",hist:"Buscas recentes (clique pra repetir)",clearHist:"Limpar histórico",clearFavs:"Limpar favoritos",modLabel:"Mod"},
+en:{title:"Favorites and history",favs:"Your favorites",hist:"Recent searches (click to repeat)",clearHist:"Clear history",clearFavs:"Clear favorites",modLabel:"Mod"},
+es:{title:"Favoritos e historial",favs:"Tus favoritos",hist:"Búsquedas recientes (clic para repetir)",clearHist:"Limpiar historial",clearFavs:"Limpiar favoritos",modLabel:"Mod"}};
 function renderSaved(){
   const favs=getFavs(), hist=loadJSON("mf-history",[]), t=SAVED_T[lang()];
   const box=$("savedBox"); if(!box) return;
   box.hidden=!favs.length&&!hist.length;
   $("h-saved").innerHTML=px("star")+t.title;
   $("favArea").innerHTML=favs.length?`<p class="note"><b>${px("heart")} ${t.favs}</b></p><div class="grid">${favs.map(f=>card(f.p,f.type)).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearFavs">${px("trash")}${t.clearFavs}</button></div>`:"";
-  $("histArea").innerHTML=hist.length?`<p class="note" style="margin-top:18px"><b>${px("clock")} ${t.hist}</b></p><div class="chips">${hist.map((x,i)=>`<button class="chip" data-hist="${i}">${esc(x.want.slice(0,60))}</button>`).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearHist">${px("trash")}${t.clearHist}</button></div>`:"";
+  $("histArea").innerHTML=hist.length?`<p class="note" style="margin-top:18px"><b>${px("clock")} ${t.hist}</b></p><div class="chips">${hist.map((x,i)=>x.kind==="mod"
+      ?`<button class="chip" data-hist="${i}" title="${t.modLabel}">${px("puzzle")}${t.modLabel}: ${esc((x.modq||x.want||"").slice(0,50))}</button>`
+      :`<button class="chip" data-hist="${i}">${px("backpack")}${esc((x.want||"").slice(0,60))}</button>`).join("")}</div><div class="saved-actions"><button class="smallbtn" id="clearHist">${px("trash")}${t.clearHist}</button></div>`:"";
 }
 // ---- autocomplete: so sugere o que a busca sabe responder ----
 const SUGGEST={
@@ -649,6 +667,87 @@ function semanticSearch(idx,want,dontTerms){
     if(sim>0.08) scored.push({...doc,_sim:sim,_semantic:true,_score:sim*18+Math.log10((d.downloads||0)+1)*8});
   }
   return scored.sort((a,b)=>b._score-a._score).slice(0,8);
+}
+
+// ---- shaders: tema com rigor + versao compativel ----
+// Tema forte (terror/cozy/fantasia/realista/vanilla) so aceita shader que
+// combina com o tema no titulo/descricao/categoria: popular generico
+// (BSL/Complementary/Photon) nao atropela o tema. Versao alvo: filtro
+// selecionado, ou pack famoso citado no prompt (RLCraft = 1.12.2), ou
+// versao dominante dos packs resultantes. Shader fora da versao nao entra.
+function namedFamous(want){
+  const hay=" "+normTitle(want)+" ";
+  return FAMOUS.find(f=>[f.title,...(f.aliases||[]),f.slug.replace(/-/g," ")]
+    .some(n=>{const nn=normTitle(n);return nn.length>3&&hay.includes(" "+nn+" ");}))||null;
+}
+function dominantVersion(packs){
+  const top=(packs||[]).slice(0,6); if(top.length<3) return "";
+  const count={};
+  for(const p of top) for(const v of new Set(p.versions||[]))
+    if(/^1\.\d+(\.\d+)?$/.test(v)) count[v]=(count[v]||0)+1;
+  const best=Object.entries(count).sort((a,b)=>b[1]-a[1])[0];
+  return best&&best[1]>=3&&best[1]>=Math.ceil(top.length/2)?best[0]:"";
+}
+function shaderTheme(want,named){
+  const hay=normTxt(want+" "+(named?named.tags.join(" "):""));
+  if(/terror|horror|assustador|scary|miedo|zumbi|zombie|dread|spook|pesadelo|nightmare/.test(hay))
+    return {id:"horror",strong:true,queries:["horror","cursed fog","spooky","dread","insanity","hysteria"],
+      keys:/horror|dread|spook|cursed|insanity|hysteria|nightmare|eerie|somber|creepy|terrifying|scary|dark|fog|zombie/g,cats:["cursed"]};
+  if(/cozy|cosy|aconchegante|acogedor|fofo|cute|pastel|cottage|fazenda|farming|granja/.test(hay))
+    return {id:"cozy",strong:true,queries:["cozy","cottagecore","pastel","warm","cute"],
+      keys:/cozy|cosy|cottage|pastel|warm|cute|soft|hearth|mellow|comfort/g,cats:[]};
+  if(/magia|magic|fantasia|fantasy|medieval|rpg|brux|witch/.test(hay))
+    return {id:"fantasy",strong:true,queries:["fantasy","magic","medieval","enchanted"],
+      keys:/fantasy|magic|magical|medieval|enchant/g,cats:[]};
+  if(/realista|realistic|realismo|vida real|hardcore|sobrevivencia|survival/.test(hay))
+    return {id:"realistic",strong:true,queries:["realistic","semi-realistic","photorealistic"],
+      keys:/realistic|photoreal/g,cats:["realistic","semi-realistic"]};
+  if(/vanilla|leve|otimiza|lightweight|fraco|potato/.test(hay))
+    return {id:"vanilla",strong:true,queries:["vanilla","vanilla-like","lightweight"],
+      keys:/vanilla|potato|lightweight/g,cats:["vanilla-like","potato"]};
+  return {id:"generic",strong:false,queries:["shader"],keys:null,cats:[]};
+}
+function shaderThemeMatch(h,theme){
+  if(!theme.strong) return 1;
+  const title=normTxt(h.title), desc=normTxt(h.description||"");
+  const cats=h.categories||[];
+  const inTitle=theme.keys?(title.match(theme.keys)||[]).length:0;
+  const inDesc=theme.keys?(desc.match(theme.keys)||[]).length:0;
+  const inCats=theme.cats.filter(c=>cats.includes(c)).length;
+  // Pontos com teto: tema no titulo vale muito, mas repetir palavra nao
+  // atropela popularidade (Insanity/Hysteria/Cursed Fog > obscuro com
+  // "horror" tres vezes na descricao).
+  return (inTitle?20:0)+(inDesc?5:0)+inCats*5;
+}
+async function findShaders(want,dontTerms,packs){
+  const named=namedFamous(want);
+  const theme=shaderTheme(want,named);
+  const target=$("version").value||(named&&named.versions&&named.versions[0])||dominantVersion(packs)||"";
+  const facets=target?[[`versions:${target}`]]:[];
+  const light=$("pc").value==="light";
+  const batches=await Promise.all([
+    ...theme.queries.map(q=>search(q,"shader",facets,20,theme.strong?"relevance":"downloads").catch(()=>[])),
+    // famosos do tema tambem entram: 1a consulta ordenada por downloads
+    ...(theme.strong?[search(theme.queries[0],"shader",facets,20,"downloads").catch(()=>[])]:[]),
+  ]);
+  const seen=new Set(), out=[];
+  for(const batch of batches) for(const h of batch){
+    if(seen.has(h.project_id)) continue; seen.add(h.project_id);
+    if(target&&!(h.versions||[]).includes(target)) continue; // suporte exato a versao
+    if(dontTerms.length){
+      const hay=normTxt(h.title+" "+(h.description||""));
+      if(dontTerms.some(t=>hay.includes(normTxt(t)))) continue;
+    }
+    const match=shaderThemeMatch(h,theme);
+    if(theme.strong&&match<=0) continue; // popular generico nao entra em tema forte
+    const cats=h.categories||[];
+    h._score=match+Math.log10((h.downloads||0)+1)*8
+      +(light&&cats.some(c=>["low","potato"].includes(c))?8:0)
+      -(light&&cats.includes("high")&&!cats.includes("low")?10:0);
+    out.push(h);
+  }
+  out.sort((a,b)=>b._score-a._score);
+  return {shaders:out.slice(0,4),target,theme:theme.id};
 }
 document.querySelectorAll(".chip[data-ex]").forEach(c=>c.onclick=()=>{$("want").value=c.dataset.ex;});
 setupSuggest("want","suggest",SUGGEST);
@@ -749,7 +848,7 @@ $("go").onclick=async()=>{
     }
     packs.sort((a,b)=>(b._score||0)-(a._score||0));
     packs=packs.slice(0,12);
-    const [mods, shaders]=await Promise.all([
+    const [mods, shaderRes]=await Promise.all([
       (async()=>{
         // termos traduzidos primeiro (raw em PT costuma zerar), depois raw/termo a termo
         const tries=[wantTerms[0],wantTerms.slice(0,3).join(" "),rawWords.join(" "),rawWords[0]].filter(Boolean);
@@ -762,28 +861,14 @@ $("go").onclick=async()=>{
         out.forEach(h=>h._score=scorePack(h,wantTerms,rawWords));
         return out.sort((a,b)=>b._score-a._score).slice(0,6);
       })(),
-      (async()=>{
-        const theme=/terror|horror|assustador|zumbi|zombie/i.test(want)?"dark horror shader":
-          /magia|magic|fantasia|fantasy|medieval|rpg/i.test(want)?"fantasy shader":
-          /anime|fofo|cozy|aconchegante|bonito/i.test(want)?"cute pastel shader":
-          /realista|realistic|vida real/i.test(want)?"realistic shader":
-          /vanilla|leve|otimiza/i.test(want)?"vanilla like shader":"shader";
-        const pcQ=$("pc").value==="light"?"lightweight performance ":"";
-        let sh=await search(pcQ+theme,"shader",[],6);
-        if(sh.length<4) sh=sh.concat(await search(theme,"shader",[],6));
-        if(sh.length<4) sh=sh.concat(await search(theme.replace("cute pastel","pastel"),"shader",[],6));
-        if(sh.length<4) sh=sh.concat(await search("shader","shader",[],6));
-        const seenS=new Set(); const uniq=sh.filter(x=>!seenS.has(x.project_id)&&seenS.add(x.project_id));
-        uniq.forEach(h=>h._score=scorePack(h,wantTerms,rawWords));
-        return uniq.sort((a,b)=>b._score-a._score).slice(0,4);
-      })(),
+      findShaders(want,dontTerms,packs),
     ]);
     const modsFiltered=dontTerms.length?mods.filter(m=>{
       const hay=(m.title+" "+m.description+" "+(m.display_categories||[]).join(" ")).toLowerCase();
       return !dontTerms.some(t=>hay.includes(t));
     }):mods;
-    lastResults={packs,mods:modsFiltered,shaders,dont};
-    pushHistory({want,dont,version:$("version").value,loader:$("loader").value,pc:$("pc").value});
+    lastResults={packs,mods:modsFiltered,shaders:shaderRes.shaders,shaderVersion:shaderRes.target,dont};
+    pushHistory({kind:"modpack",want,dont,version:$("version").value,loader:$("loader").value,pc:$("pc").value});
     renderSaved();
     renderResults();
     setStatus(null);
@@ -801,6 +886,8 @@ $("gomod").onclick=async()=>{
     const hits=await search(t.join(" ")||qFixed,"mod",[],8);
     hits.forEach((h,i)=>h._score=100-i);
     lastModResults=hits; lastModError=null;
+    pushHistory({kind:"mod",modq:q});
+    renderSaved();
     renderModResults();
   }catch(e){lastModError=e.message;renderModResults();}
   finally{$("gomod").disabled=false;}
@@ -820,18 +907,18 @@ anyVersion:"Qualquer uma",anyLoader:"Tanto faz",pcNormal:"Normal",pcLight:"Fraco
 foot:'Protótipo — dados e downloads oficiais via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de remover um mod de um modpack, confira se outro mod depende dele: apagar um mod necessário faz o jogo crashar na abertura.',
 createdBy:"Criado por",warn:"Não achou nada? Tenta procurar em inglês (ex.: swords, backpack, minimap) — a maioria dos mods tem nome e descrição em inglês."},
 en:{sub:'Describe the modpack of your dreams and what you <b>don\'t</b> want in it. We search real modpacks, mods and shaders on Modrinth and return the ones that match your vibe — with official download links.',
-want:"What do you want in your modpack?",wantPh:"E.g.: I want technology and exploration, machine automation, dungeons to explore and beautiful visuals",
-dont:"What do you NOT want? (optional)",dontPh:"E.g.: no fishing, no horror, no magic",
+want:"What do you want in your modpack?",wantPh:"E.g. technology and exploration, machine automation, dungeons to explore, and pretty visuals",
+dont:"What don't you want? (optional)",dontPh:"E.g.: no fishing, no horror, nothing with magic",
 version:"Minecraft version",loader:"Loader",pc:"Your PC",go:"Find my modpack",sort:"Sort by",sortRel:"Relevance",sortDl:"Most downloads",sortNew:"Recently updated",
-hmod:"Search for a specific mod",nmod:"Looking for a specific kind of mod? Describe it here and we will search.",
-lmodq:"What mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod",title:"Modpack Finder — find the perfect modpack for you",themeDark:"Dark",themeLight:"Light",
+hmod:"Search for a specific mod",nmod:"Looking for a mod that does something specific? Describe it here and we'll find it.",
+lmodq:"What kind of mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod",title:"Modpack Finder — find the perfect modpack for you",themeDark:"Dark",themeLight:"Light",
 chips:[["Technology","technology and machine automation, really complete"],["Magic and adventure","magic, exploration and adventure with dungeons"],["Horror","horror and hard survival, scary monsters"],["Building","building and decoration, beautiful and relaxing visuals"],["Light / vanilla+","lightweight, optimization, improved vanilla, quality of life"]],
 anyVersion:"Any",anyLoader:"Any",pcNormal:"Normal",pcLight:"Weak (keep it light)",pcHeavy:"Strong (can be heavy)",
 foot:'Prototype — official data and downloads via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Before removing a mod from a modpack, check whether another mod depends on it: deleting a required mod makes the game crash on launch.',
 createdBy:"Created by",warn:"Found nothing? Try searching in English (e.g. swords, backpack, minimap) — most mods are named and described in English."},
 es:{sub:'Describe el modpack de tus sueños y lo que <b>no</b> quieres en él. Buscamos modpacks, mods y shaders reales en Modrinth y devolvemos los que combinan con tu estilo, con enlace oficial de descarga.',
 want:"¿Qué quieres en tu modpack?",wantPh:"Ej.: quiero tecnología y exploración, automatización de máquinas, mazmorras para explorar y un visual bonito",
-dont:"¿Qué NO quieres? (opcional)",dontPh:"Ej.: sin pesca, sin terror, nada de magia",
+dont:"¿Qué no quieres? (opcional)",dontPh:"Ej.: sin pesca, sin terror, nada de magia",
 version:"Versión de Minecraft",loader:"Loader",pc:"Tu PC",go:"Encontrar mi modpack",sort:"Ordenar por",sortRel:"Relevancia",sortDl:"Más descargas",sortNew:"Actualizado recientemente",
 hmod:"Buscar un mod específico",nmod:"¿Buscas un mod de algo específico? Descríbelo aquí y lo buscamos.",
 lmodq:"¿Qué mod buscas?",modqPh:"Ej.: mochila, minimapa, armas, volar, barcos mejores",gomod:"Buscar mod",title:"Modpack Finder — encuentra el modpack perfecto para ti",themeDark:"Oscuro",themeLight:"Claro",

@@ -15,10 +15,11 @@ Publicado em https://dark70941.github.io/modpack-finder/ (repo `Dark70941/modpac
 - **Ordenar por** relevância (padrão), mais downloads ou atualizado recentemente, sem refazer a busca
 - Cards com ícone (ou avatar de letra), descrição, loader como primeira tag, categorias, downloads, versões, **estimativa de RAM** (faixa, ex.: ~4–6 GB) e **data da última atualização** quando a fonte informa
 - **Selos** quando dá pra inferir das categorias/descrição: "Com missões", "Livre / kitchen sink" e "Bom pra servidor" (sem selo quando não dá pra saber)
-- **Favoritos (coração pixelado no card) e histórico de buscas** salvos no navegador (`localStorage`, sem conta), com remover/limpar
-- Sugestões de mods na mesma vibe e shaders seguindo o tema pesquisado (terror→dark, magia/medieval→fantasy, cozy→pastel, PC fraco→leves)
+- **Favoritos (coração pixelado no card) e histórico de buscas** salvos no navegador (`localStorage`, sem conta), com remover/limpar; o histórico guarda busca de modpack **e** de mod específico (identificada com ícone de puzzle + rótulo "Mod:"), clicável pra repetir cada uma no seu lugar; histórico antigo continua válido
+- Sugestões de mods na mesma vibe e **shaders seguindo o tema com rigor**: tema forte (terror, cozy, fantasia/magia, realista, vanilla) só aceita shader que combina com o tema no título/descrição/categoria — popular genérico (BSL/Complementary/Photon) não atropela o tema e só aparece quando o prompt não tem tema visual claro
+- **Shader compatível com a versão**: a versão alvo é o filtro selecionado, ou a do pack famoso citado no prompt (ex.: RLCraft = 1.12.2), ou a versão dominante dos packs resultantes; só entra shader com suporte exato a ela na API, com aviso na seção nos 3 idiomas. Filtro de versão/loader também vale pros mods sugeridos
 - Busca separada de mod específico ("quero um mod de mochila"), também com autocomplete
-- **Ícones pixel art próprios** estilo Minecraft (SVG inline em grade 16x16 com `crispEdges`, sem asset externo): bandeiras, chips, lupa, lua/sol, selos, coração de favorito, downloads/RAM/data, seções, aviso e autocomplete — nenhum emoji de interface
+- **Ícones pixel art próprios** estilo Minecraft (SVG inline em grade 16x16 com `crispEdges`, sem asset externo): bandeiras, chips, lupa, lua/sol, selos, coração de favorito, downloads/RAM/data, seções, aviso e autocomplete — nenhum emoji de interface. Engrenagem, poção de magia, parede de tijolos, lupa e puzzle redesenhados com silhueta simples e ícones maiores em chips/botões/títulos (feedback de que estavam estranhos/pequenos)
 - Visual neo-brutalista fofo, modo claro e escuro, logo/favicon, rodapé do criador; paleta clara suavizada em 28 dez 2026 (feedback: branco agressivo demais) — superfícies em creme/areia/pastéis aprofundados, sem branco puro, modo escuro inalterado
 
 ### Estimativa de RAM (honestidade)
@@ -46,6 +47,8 @@ Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`) e 
 A integração com a API do CurseForge segue pendente de aprovação manual da conta (as chaves retornam 403); por isso os famosos do CurseForge entram pelo catálogo manual com link oficial, sem caixa de chave no site.
 
 ## Testes de busca
+
+- 28 dez 2026 (feedback Pedro + Haridame): ícones redesenhados conferidos em screenshot claro/escuro/mobile; inglês "What don't you want?"; shaders na API viva — "modpack de terror coop" → Insanity, Hysteria, Spooklementary, Cursed Fog (todos com 1.20.1, versão dominante dos packs; nenhum BSL/Complementary/Photon), "RLCraft" → Amethyst, Vanilish, Butter, Verlixia (todos com suporte exato a 1.12.2, sem Photon), "cozy fazenda" → Pastel, Cozy & Light, WarmToon, Hearthglow (1.19.2), "tecnologia" sem tema visual → populares genéricos, "terror" com filtro 1.20.1 → mesmos shaders de terror com 1.20.1; histórico de mod específico entra identificado, repete a busca ao clicar, convive com histórico antigo e limpa junto; regressão Cave Horror em 1º no terror e RLCraft em 1º no prompt de temperatura.
 
 - 28 dez 2026 (v1): 100 prompts (50 PT, 30 EN, 20 ES) rodando o código real contra a API do Modrinth: 64/100 → correções → 100/100, 0 erros.
 - 28 dez 2026 (ranking): aceitação de terror em PT/EN/ES + typo (5 buscas, Cave Horror Project 1 em 1º nas 5), temas tecnologia/magia/skyblock/cozy/exploração com famosos no top 6, regressão temperatura/vida real (RLCraft em 1º), super-herói, pokemon/pokemom, demon slayer, exclusão sem pesca e filtros versão/loader/PC fraco — rodando o JS real contra a API viva.
