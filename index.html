@@ -44,10 +44,15 @@
 <body>
 <div class="wrap">
   <h1>⛏️ Modpack <span>Finder</span></h1>
-  <p class="sub">Descreva o modpack dos seus sonhos e o que você <b>não</b> quer nele. A gente busca modpacks, mods e shaders reais no Modrinth e devolve os que combinam com a sua vibe — com link oficial de download.</p>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="chip lang" data-lang="pt">🇧🇷 Português</button>
+      <button class="chip lang" data-lang="en">🇺🇸 English</button>
+      <button class="chip lang" data-lang="es">🇪🇸 Español</button>
+    </div>
+    <p class="sub" id="sub">Descreva o modpack dos seus sonhos e o que você <b>não</b> quer nele. A gente busca modpacks, mods e shaders reais no Modrinth e devolve os que combinam com a sua vibe — com link oficial de download.</p>
 
   <div class="box">
-    <label for="want">O que você quer no modpack?</label>
+    <label for="want" id="l-want">O que você quer no modpack?</label>
     <textarea id="want" placeholder="Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito"></textarea>
     <div class="chips">
       <button class="chip" data-ex="tecnologia e automação de máquinas, bem completo">⚙️ Tecnologia</button>
@@ -56,18 +61,18 @@
       <button class="chip" data-ex="construção e decoração, visual bonito e relaxante">🏰 Construção</button>
       <button class="chip" data-ex="leve e otimizado, vanilla melhorado, qualidade de vida">🍃 Leve / vanilla+</button>
     </div>
-    <label for="dont">O que você NÃO quer? (opcional)</label>
+    <label for="dont" id="l-dont">O que você NÃO quer? (opcional)</label>
     <input id="dont" placeholder="Ex.: sem pesca, sem terror, nada de magia">
     <div class="row">
       <div>
-        <label for="version">Versão do Minecraft</label>
+        <label for="version" id="l-version">Versão do Minecraft</label>
         <select id="version">
           <option value="">Qualquer uma</option>
           <option>1.21.1</option><option>1.20.1</option><option>1.19.2</option><option>1.18.2</option><option>1.16.5</option><option>1.12.2</option>
         </select>
       </div>
       <div>
-        <label for="loader">Loader</label>
+        <label for="loader" id="l-loader">Loader</label>
         <select id="loader">
           <option value="">Tanto faz</option>
           <option value="fabric">Fabric</option>
@@ -77,7 +82,7 @@
         </select>
       </div>
       <div>
-        <label for="pc">Seu PC</label>
+        <label for="pc" id="l-pc">Seu PC</label>
         <select id="pc">
           <option value="">Normal</option>
           <option value="light">Fraco (quero leve)</option>
@@ -92,15 +97,15 @@
   <div id="results"></div>
 
   <div class="box" style="margin-top:28px">
-    <h2 style="margin-top:0">Procurar um mod específico</h2>
-    <p class="note">Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.</p>
-    <label for="modq">Que mod você procura?</label>
+    <h2 style="margin-top:0" id="h-mod">Procurar um mod específico</h2>
+    <p class="note" id="n-mod">Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.</p>
+    <label for="modq" id="l-modq">Que mod você procura?</label>
     <input id="modq" placeholder="Ex.: mochila, minimapa, armas, voar, barcos melhores">
     <button id="gomod">Procurar mod</button>
     <div id="modresults" style="margin-top:16px"></div>
   </div>
 
-  <p class="note">Protótipo — dados e downloads oficiais via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de remover um mod de um modpack, confira se outro mod depende dele: apagar um mod necessário faz o jogo crashar na abertura.</p>
+  <p class="note" id="n-foot">Protótipo — dados e downloads oficiais via <a href="https://modrinth.com" style="color:var(--accent)">Modrinth</a>. Antes de remover um mod de um modpack, confira se outro mod depende dele: apagar um mod necessário faz o jogo crashar na abertura.</p>
 </div>
 
 <script>
@@ -127,6 +132,24 @@ const MAP = [
   [/armazenamento|ba[úu]|mochila|invent[áa]rio/i, ["storage","backpack"]],
   [/minera|mina|caverna/i, ["mining","caves"]],
 ];
+
+// Termos em inglês e espanhol também funcionam no prompt
+MAP.push(
+  [/technology|machines|automation|tecnolog[íi]a|m[áa]quinas|automatizaci[óo]n/i,["technology","automation"]],
+  [/magic|magia/i,["magic"]],
+  [/exploration|adventure|dungeons|exploraci[óo]n|aventura|mazmorras/i,["adventure","exploration","dungeons"]],
+  [/horror|scary|terror|miedo|monstruos/i,["horror","monsters"]],
+  [/building|decoration|construcci[óo]n|decoraci[óo]n/i,["decoration","building"]],
+  [/lightweight|optimization|vanilla|ligero|optimizaci[óo]n/i,["optimization","vanilla","lightweight"]],
+  [/survival|hardcore|supervivencia|dif[íi]cil/i,["survival","hardcore"]],
+  [/fishing|pesca/i,["fishing"]],
+  [/farming|food|granja|comida/i,["farming","food"]],
+  [/space|rockets|espacio|cohetes/i,["space","rockets"]],
+  [/combat|weapons|combate|armas/i,["combat","weapons"]],
+  [/quests|classes|misiones|clases/i,["rpg","quests"]],
+  [/storage|backpack|almacenamiento|mochila/i,["storage","backpack"]],
+  [/animals|pets|animales|mascotas/i,["animals","pets"]],
+);
 function terms(text){
   const out=new Set();
   for(const [re,words] of MAP) if(re.test(text)) words.forEach(w=>out.add(w));
@@ -212,6 +235,50 @@ $("gomod").onclick=async()=>{
   }catch(e){$("modresults").innerHTML=`<p class="err">Erro na busca (${esc(e.message)}).</p>`;}
   finally{$("gomod").disabled=false;}
 };
+</script>
+
+<script>
+const I18N={
+pt:{sub:'Descreva o modpack dos seus sonhos e o que você <b>não</b> quer nele. A gente busca modpacks, mods e shaders reais no Modrinth e devolve os que combinam com a sua vibe — com link oficial de download.',
+want:"O que você quer no modpack?",wantPh:"Ex.: quero tecnologia e exploração, com automação de máquinas, dungeons pra explorar e um visual bonito",
+dont:"O que você NÃO quer? (opcional)",dontPh:"Ex.: sem pesca, sem terror, nada de magia",
+version:"Versão do Minecraft",loader:"Loader",pc:"Seu PC",go:"🔍 Achar meu modpack",
+hmod:"Procurar um mod específico",nmod:"Quer um mod de alguma coisa específica? Descreva aqui que a gente procura.",
+lmodq:"Que mod você procura?",modqPh:"Ex.: mochila, minimapa, armas, voar, barcos melhores",gomod:"Procurar mod"},
+en:{sub:'Describe the modpack of your dreams and what you <b>don\'t</b> want in it. We search real modpacks, mods and shaders on Modrinth and return the ones that match your vibe — with official download links.',
+want:"What do you want in your modpack?",wantPh:"E.g.: I want technology and exploration, machine automation, dungeons to explore and beautiful visuals",
+dont:"What do you NOT want? (optional)",dontPh:"E.g.: no fishing, no horror, no magic",
+version:"Minecraft version",loader:"Loader",pc:"Your PC",go:"🔍 Find my modpack",
+hmod:"Search for a specific mod",nmod:"Looking for a specific kind of mod? Describe it here and we will search.",
+lmodq:"What mod are you looking for?",modqPh:"E.g.: backpack, minimap, weapons, flying, better boats",gomod:"Search mod"},
+es:{sub:'Describe el modpack de tus sueños y lo que <b>no</b> quieres en él. Buscamos modpacks, mods y shaders reales en Modrinth y devolvemos los que combinan con tu estilo, con enlace oficial de descarga.',
+want:"¿Qué quieres en tu modpack?",wantPh:"Ej.: quiero tecnología y exploración, automatización de máquinas, mazmorras para explorar y un visual bonito",
+dont:"¿Qué NO quieres? (opcional)",dontPh:"Ej.: sin pesca, sin terror, nada de magia",
+version:"Versión de Minecraft",loader:"Loader",pc:"Tu PC",go:"🔍 Encontrar mi modpack",
+hmod:"Buscar un mod específico",nmod:"¿Buscas un mod de algo específico? Descríbelo aquí y lo buscamos.",
+lmodq:"¿Qué mod buscas?",modqPh:"Ej.: mochila, minimapa, armas, volar, barcos mejores",gomod:"Buscar mod"}
+};
+function setLang(l){
+  const t=I18N[l]; if(!t) return;
+  document.documentElement.lang=l==="pt"?"pt-BR":l;
+  document.getElementById("sub").innerHTML=t.sub;
+  document.getElementById("l-want").textContent=t.want;
+  document.getElementById("want").placeholder=t.wantPh;
+  document.getElementById("l-dont").textContent=t.dont;
+  document.getElementById("dont").placeholder=t.dontPh;
+  document.getElementById("l-version").textContent=t.version;
+  document.getElementById("l-loader").textContent=t.loader;
+  document.getElementById("l-pc").textContent=t.pc;
+  document.getElementById("go").textContent=t.go;
+  document.getElementById("h-mod").textContent=t.hmod;
+  document.getElementById("n-mod").textContent=t.nmod;
+  document.getElementById("l-modq").textContent=t.lmodq;
+  document.getElementById("modq").placeholder=t.modqPh;
+  document.getElementById("gomod").textContent=t.gomod;
+  localStorage.setItem("mf-lang",l);
+}
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang(localStorage.getItem("mf-lang")|| (navigator.language||"pt").slice(0,2));
 </script>
 </body>
 </html>
