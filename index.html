@@ -46,11 +46,11 @@ h2{font-size:1.5rem;text-transform:uppercase;margin:36px 0 18px;background:#7c5c
 .tags{display:flex;flex-wrap:wrap;gap:7px}
 .tag{background:#fff;border:2px solid #111;padding:3px 10px;font-size:.78rem;font-weight:700;text-transform:uppercase}
 .meta{color:#444;font-size:.86rem;font-weight:600}
-.actions{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;padding-bottom:6px}.actions .btn{min-width:0;overflow-wrap:anywhere}
+.links{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;padding-bottom:6px}.links .btn{min-width:0;overflow-wrap:anywhere}
 .btn{flex:1 1 120px;text-align:center;text-decoration:none;padding:12px;font-weight:900;text-transform:uppercase;font-size:.88rem;border:3px solid #111;box-shadow:4px 4px 0 #111;transition:.12s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
-.dl{background:#b6f09c;color:#111}
-.vid{background:#fff;color:#111}
+.links .btn:first-child{background:#b6f09c;color:#111}
+.btn.ghost{background:#fff;color:#111}
 footer{text-align:center;color:#333;font-size:.88rem;margin-top:44px;font-weight:600}
 
 body.dark{background:#14141c;color:#f2f0e9;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
@@ -61,7 +61,7 @@ body.dark .sub,body.dark .card p,body.dark .note{color:#cfcbd8}
 body.dark textarea,body.dark input,body.dark select{background:#14141c;color:#f2f0e9;border-color:#000}
 body.dark .tag{background:#14141c;color:#f2f0e9;border-color:#000}
 body.dark .meta{color:#a9a4b8}
-body.dark .vid{background:#14141c;color:#f2f0e9}
+body.dark .btn.ghost{background:#14141c;color:#f2f0e9}
 body.dark .langs button{background:#1e1e2a;color:#f2f0e9}
 body.dark footer{color:#a9a4b8}
 #themeBtn{position:fixed;top:16px;right:16px;z-index:10;background:#111;color:#fff;border:3px solid #111;box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:10px 16px;font-weight:900;cursor:pointer;text-transform:uppercase;font-family:inherit}
@@ -280,10 +280,14 @@ $("go").onclick=async()=>{
     }catch(e){}
     for(const f of FAMOUS){
       const hits=f.tags.filter(t=>wantTerms.some(w=>w.includes(t)||t.includes(w.split(" ")[0]))).length;
-      if(hits>=2 && !packs.some(p=>p.title.toLowerCase()===f.title.toLowerCase())){
+      const selVer=$("version").value;
+      const verOk=!selVer || f.versions.some(v=>v===selVer||v.startsWith(selVer.split(".").slice(0,2).join("."))&&selVer.startsWith(v.split(".").slice(0,2).join(".")));
+      if(hits>=2 && verOk && !packs.some(p=>p.title.toLowerCase()===f.title.toLowerCase())){
         packs.push({...f,_score:hits*10+25});
       }
     }
+    const selVer2=$("version").value;
+    if(selVer2) packs=packs.filter(p=>!p.versions||p.versions.some(v=>v===selVer2||v.split(".").slice(0,2).join(".")===selVer2.split(".").slice(0,2).join(".")));
     packs.sort((a,b)=>b._score-a._score);
     // Remove os que contêm o que a pessoa não quer
     if(dontTerms.length){
@@ -305,7 +309,7 @@ $("go").onclick=async()=>{
     html+=section("🧩 Mods na mesma vibe (sugestões pra adicionar)",mods,"mod");
     html+=section("✨ Shaders recomendados",shaders,"shader");
     res.innerHTML=html;
-    status.textContent=window._cfErr||(localStorage.getItem("mf-cfkey")?"":"Dica: sem a chave do CurseForge, a busca usa só o Modrinth.");
+    status.textContent="";
   }catch(e){
     status.innerHTML=`<span class="err">Deu erro na busca (${esc(e.message)}). Confere sua internet e tenta de novo.</span>`;
   }finally{$("go").disabled=false;}
